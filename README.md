@@ -11,6 +11,7 @@ config/sources.yaml           來源登錄（主機、憑證指紋、PDF API、6
 src/common.py                 共用工具：設定載入、數值/區間清洗、地區對照、雜湊
 src/fetch_pdf.py              從 tec0404 JSON API 下載 6 系列趨勢 PDF（憑證指紋釘選、退出碼驅動）
 src/consolidate_pdf.py        三種版面辨識 → 標準化 → 彙整單一歷史表
+scripts/check_run_history.py  雲端健康檢查：最新執行紀錄失敗或過舊即失敗（供 GitHub Actions 通知）
 scripts/run_pipeline.ps1      本機管線：fetch_pdf → consolidate_pdf → 記錄歷程 → git push（供工作排程器呼叫）
 data/raw/pdf/<材料>/          6 系列 PDF 原始檔封存（納入版控作完整備份，遺失可用 fetch_pdf 重抓）
 data/history/material_price_history.csv   彙整輸出（供 Power BI 讀取）
@@ -68,6 +69,17 @@ Get-Content 'D:\Power BI\run.log' -Tail 20 -Encoding UTF8  # 看本機執行日�
 ## 執行歷程（雲端可回溯）
 
 `data/run_history.csv` 為 **append-only** 的精簡執行歷程，每次排程執行都追加一列（含「有新資料／無新資料／失敗」三種情形），可隨時在 GitHub 上回溯查詢自動更新是否持續、正常運作。欄位僅含安全內容（執行時間、結果分類、fetch 退出碼、目前最新期別、總列數），**不含**本機路徑、認證權杖或原始錯誤輸出；完整輸出與錯誤堆疊只留在本機 `run.log`（不上傳）。commit 訊息形如 `run 2026-07-28 no_new_data`，故 GitHub 提交列表本身即為一份可快速掃視的執行概覽。
+
+## 失敗通知（GitHub Actions）
+
+`.github/workflows/run-health-check.yml` 在 GitHub 雲端檢查 `data/run_history.csv`（由 `scripts/check_run_history.py` 執行，不連線工程會主機）：
+
+- **每次本機推上執行紀錄時**：最新一列若為 `fetch_failed`／`consolidate_failed`／`fetch_unexpected_*`，工作流程失敗。
+- **每週二 10:17（台北）**：最新紀錄若超過 8 天（排程沒跑、電腦沒開、push 失敗），工作流程失敗；若仍是失敗狀態也會再提醒一次。
+
+工作流程失敗時，GitHub 會寄通知信到帳號信箱（需在 GitHub Settings → Notifications → Actions 開啟「Failed workflows only」的 Email）。也可在 repo 的 Actions 頁面手動執行（workflow_dispatch）。
+
+> 注意：Power BI 網頁版的「重新整理失敗通知」只監控 Power BI 讀取 CSV 這段；本機下載失敗時 CSV 仍可讀取，Power BI 不會報錯，須靠此工作流程通知。
 
 ## Power BI 連線（由使用者處理）
 

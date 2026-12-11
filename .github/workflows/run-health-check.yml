@@ -1,0 +1,27 @@
+name: 自動下載健康檢查
+
+# 本機排程（Windows 工作排程器）的下載若失敗或沒有執行，讓此工作流程失敗，
+# GitHub 會寄出失敗通知信。只讀 repo 內的 data/run_history.csv，不連線工程會主機。
+on:
+  push:
+    branches: [main]
+    paths: ["data/run_history.csv"]   # 本機每次執行推上紀錄時檢查結果
+  schedule:
+    # 每週二 10:17 台北（02:17 UTC）：本機排程週一 08:00，留一天緩衝檢查「是否有在跑」
+    - cron: "17 2 * * 2"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 檢查最新執行紀錄
+        run: python scripts/check_run_history.py
