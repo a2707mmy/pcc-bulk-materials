@@ -7,9 +7,9 @@
 ## 專案結構
 
 ```
-config/sources.yaml           來源登錄（主機、憑證指紋、PDF API、6 系列、地區/縣市對照）
+config/sources.yaml           來源登錄（主機、PDF API、6 系列、地區/縣市對照）
 src/common.py                 共用工具：設定載入、數值/區間清洗、地區對照、雜湊
-src/fetch_pdf.py              從 tec0404 JSON API 下載 6 系列趨勢 PDF（憑證指紋釘選、退出碼驅動）
+src/fetch_pdf.py              從 tec0404 JSON API 下載 6 系列趨勢 PDF（標準 TLS 憑證驗證、退出碼驅動）
 src/consolidate_pdf.py        三種版面辨識 → 標準化 → 彙整單一歷史表
 scripts/run_pipeline.ps1      本機管線：fetch_pdf → consolidate_pdf → 記錄歷程 → git push（供工作排程器呼叫）
 data/raw/pdf/<材料>/          6 系列 PDF 原始檔封存（納入版控作完整備份，遺失可用 fetch_pdf 重抓）
@@ -80,11 +80,10 @@ Get-Content 'D:\Power BI\run.log' -Tail 20 -Encoding UTF8  # 看本機執行日�
 ## 維護
 
 - **調整地區歸屬**（如宜蘭縣改歸東區）：改 `config/sources.yaml` 的 `county_group`。
-- **更新憑證指紋**（來源憑證輪替導致下載報「指紋不符」時）：
-  ```bash
-  python -c "import ssl,socket,hashlib; ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE; s=ctx.wrap_socket(socket.create_connection(('pcic.pcc.gov.tw',443)),server_hostname='pcic.pcc.gov.tw'); print(hashlib.sha256(s.getpeercert(True)).hexdigest())"
-  ```
-  將輸出填入 `sources.yaml` 的 `tls_pin_sha256`。
+- **TLS 憑證**：`fetch_pdf.py` 採標準驗證（系統信任的 CA 鏈 + 主機名），工程會換發憑證**不需改任何設定**（2026-12 起；之前的指紋釘選曾因換發導致 11/09～12/07 連續失敗）。若 `run.log` 出現 `SSLCertVerificationError`，先別關閉驗證，依錯誤原因判斷：
+  - `certificate has expired`／`unable to get local issuer certificate`：多半是來源端憑證或中繼憑證設定問題，等工程會修正，或確認 Windows 根憑證已更新（Windows Update）。
+  - `Hostname mismatch` 或簽發者不明：可能遭攔截（如公司網路 TLS 檢查），勿強行略過。
+  - 查核方式：`openssl s_client -connect pcic.pcc.gov.tw:443 -showcerts` 取憑證鏈，再用 Git 內附的 Mozilla 根憑證清單驗證（`openssl verify -CAfile /mingw64/etc/ssl/certs/ca-bundle.crt -untrusted <中繼憑證> <leaf>`）。
 - **工程會漏公告某月某材料的價格趨勢 PDF**：在 `data/manual/supplement_prices.csv` 加一列（欄位同歷史表，另有 `note` 說明依據），再執行 `consolidate_pdf.py`。只補 PDF 沒有的「期別×材料×品項×地區」；日後工程會補公告，即以 PDF 為準。目前補值：
 
   | 期別 | 材料 | 品項 | 價格 | 依據 |

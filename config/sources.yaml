@@ -3,17 +3,15 @@
 
 host: "https://pcic.pcc.gov.tw"
 
-# 該政府主機憑證缺 Subject Key Identifier，新版 OpenSSL 的鏈驗證會拒絕（SSLCertVerificationError）。
-# 為避免盲目停用 TLS 驗證（MITM 風險），改採「憑證指紋釘選」：仍驗證對方確為該伺服器，
-# 只是繞過壞掉的鏈驗證。憑證輪替時需更新此指紋（TWCA 簽發，現效期至 2027-02-11）。
-# 2026-11-01 換發（TWCA SSL CA → TWCA CYBER Root CA G3 鏈），已依此更新指紋；舊指紋 de0ee3b5…0496 作廢。
-# 取得方式：見 README「更新憑證指紋」。
-tls_pin_sha256: "837c24f2e880967b5b378caec3668dfbd80cd58bb50dc8f6752b1e56718e5c55"
+# TLS：fetch_pdf.py 採標準憑證驗證（系統信任的 CA 鏈 + 主機名），來源換發憑證不需改設定。
+# 沿革：舊憑證缺 Subject Key Identifier 被 Python 3.13 嚴格模式拒絕，曾改用指紋釘選；
+# 2026-11-01 換發後指紋不符，導致 11/09～12/07 連續 fetch_failed，2026-12 改回標準驗證
+# （只放寬 X.509 嚴格模式，鏈/簽章/效期/主機名照驗）。
 
 # ── PDF 來源（tec0404「大宗資材價格」各類趨勢 PDF）─────────────────────────
 # 自 2026-07 起改用此來源（開放資料落後兩三個月，見記憶 opendata-source-shelved）。
 # 背後為未設限 JSON API：一次 GET 取完整目錄、再依每檔 fileNo 以 POST 下載。
-# 主機同上（pcic.pcc.gov.tw），沿用同一組憑證指紋釘選。
+# 主機同上（pcic.pcc.gov.tw）。
 pdf_api:
   list_path: "/pwc-web/api/service/adm-files/findAdmFilesByBlackList/TEC"
   download_path: "/pwc-web/api/service/adm-files/downloadFile"

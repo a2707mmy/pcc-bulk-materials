@@ -4,14 +4,13 @@
 背景 API（未設限、無需登入）：
   列目錄  GET  {list_path}                        -> 全檔案清單 JSON
   下載檔  POST {download_path}  {"id": <fileNo>}  -> PDF blob（注意 id 放 fileNo token，非數字 id）
-主機憑證缺 Subject Key Identifier，改採 SHA-256 憑證指紋釘選
-（仍驗證伺服器身分，只繞過壞掉的鏈驗證；見 config/sources.yaml 註解）。
+TLS 採標準驗證（系統信任的 CA 憑證鏈 + 主機名），來源換發憑證不需改設定；
+僅放寬 Python 3.13 起預設的 X.509 嚴格模式（見 _ssl_context 說明）。
 
 退出碼：0=有新檔寫入、2=清單內全部已存在（無新檔）、1=有下載失敗（告警）。
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import ssl
 import sys
@@ -27,21 +26,21 @@ PDF_RAW_DIR = ROOT / "data" / "raw" / "pdf"
 MAX_BYTES = 50 * 1024 * 1024  # 單檔上限；PDF 實際 <1MB，僅防病態回應
 
 
-def _pinned_conn(host: str, pin: str, timeout: int = 90) -> HTTPSConnection:
-    """建立經指紋比對的連線（比對失敗即關閉並拋錯）。"""
+def _ssl_context() -> ssl.SSLContext:
+    """標準 TLS 驗證：系統信任的 CA 憑證鏈 + 主機名比對（CERT_REQUIRED、check_hostname）。
+
+    唯一放寬：關閉 Python 3.13 起預設開啟的 VERIFY_X509_STRICT。該模式會因憑證格式瑕疵
+    （如工程會舊憑證缺 Subject Key Identifier）而拒絕連線；關閉它不影響鏈、簽章、效期與主機名檢查。
+    """
     ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE  # 由下方指紋比對取代鏈驗證
-    conn = HTTPSConnection(host, 443, timeout=timeout, context=ctx)
+    ctx.verify_flags &= ~ssl.VERIFY_X509_STRICT
+    return ctx
+
+
+def _conn(host: str, timeout: int = 90) -> HTTPSConnection:
+    """建立經標準憑證驗證的連線（驗證失敗即拋 ssl.SSLCertVerificationError）。"""
+    conn = HTTPSConnection(host, 443, timeout=timeout, context=_ssl_context())
     conn.connect()
-    der = conn.sock.getpeercert(binary_form=True)
-    if not der:
-        conn.close()
-        raise ssl.SSLError("無法取得伺服器憑證，拒絕連線")
-    actual = hashlib.sha256(der).hexdigest()
-    if actual.lower() != pin.lower():
-        conn.close()
-        raise ssl.SSLError(f"憑證指紋不符（可能遭中間人或憑證已輪替）：預期 {pin}，實得 {actual}")
     return conn
 
 
@@ -52,8 +51,8 @@ def _read_capped(resp) -> bytes:
     return body
 
 
-def get_json(host: str, path: str, pin: str) -> object:
-    conn = _pinned_conn(host, pin)
+def get_json(host: str, path: str) -> object:
+    conn = _conn(host)
     try:
         conn.request("GET", path, headers={
             "User-Agent": "pcc-bulk-materials/2.0", "Accept": "application/json"})
@@ -65,8 +64,8 @@ def get_json(host: str, path: str, pin: str) -> object:
         conn.close()
 
 
-def download_pdf(host: str, path: str, pin: str, file_no: str) -> bytes:
-    conn = _pinned_conn(host, pin)
+def download_pdf(host: str, path: str, file_no: str) -> bytes:
+    conn = _conn(host)
     try:
         body = json.dumps({"id": file_no}).encode("utf-8")
         conn.request("POST", path, body=body, headers={
@@ -107,12 +106,11 @@ def select_wanted(catalog: list, prefixes: list[tuple[str, str]], btype: str | N
 def main() -> int:
     cfg = load_config()
     host = urllib.parse.urlsplit(cfg["host"]).netloc
-    pin = cfg["tls_pin_sha256"]
     api = cfg["pdf_api"]
     prefixes = [(s["name_prefix"], s["material"]) for s in cfg["pdf_series"]]
 
     print(f"取檔案目錄 {api['list_path']} …")
-    catalog = get_json(host, api["list_path"], pin)
+    catalog = get_json(host, api["list_path"])
     if not isinstance(catalog, list):
         print("[FAIL] 目錄回應非陣列", file=sys.stderr)
         return 1
@@ -136,7 +134,7 @@ def main() -> int:
             skip += 1
             continue
         try:
-            data = download_pdf(host, api["download_path"], pin, file_no)
+            data = download_pdf(host, api["download_path"], file_no)
         except Exception as e:  # 單檔失敗不中斷其他
             fail += 1
             print(f"[FAIL] {name}: {e}", file=sys.stderr)
