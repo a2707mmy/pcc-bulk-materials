@@ -6,8 +6,9 @@ host: "https://pcic.pcc.gov.tw"
 # 該政府主機憑證缺 Subject Key Identifier，新版 OpenSSL 的鏈驗證會拒絕（SSLCertVerificationError）。
 # 為避免盲目停用 TLS 驗證（MITM 風險），改採「憑證指紋釘選」：仍驗證對方確為該伺服器，
 # 只是繞過壞掉的鏈驗證。憑證輪替時需更新此指紋（TWCA 簽發，現效期至 2027-02-11）。
+# 2026-11-01 換發（TWCA SSL CA → TWCA CYBER Root CA G3 鏈），已依此更新指紋；舊指紋 de0ee3b5…0496 作廢。
 # 取得方式：見 README「更新憑證指紋」。
-tls_pin_sha256: "de0ee3b5442bbdb71a4aa264190608ce406a3fe8dedfc9e1bae95ff31add0496"
+tls_pin_sha256: "837c24f2e880967b5b378caec3668dfbd80cd58bb50dc8f6752b1e56718e5c55"
 
 # ── PDF 來源（tec0404「大宗資材價格」各類趨勢 PDF）─────────────────────────
 # 自 2026-07 起改用此來源（開放資料落後兩三個月，見記憶 opendata-source-shelved）。
