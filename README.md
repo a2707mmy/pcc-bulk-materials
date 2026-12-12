@@ -69,6 +69,18 @@ Get-Content 'D:\Power BI\run.log' -Tail 20 -Encoding UTF8  # 看本機執行日�
 
 `data/run_history.csv` 為 **append-only** 的精簡執行歷程，每次排程執行都追加一列（含「有新資料／無新資料／失敗」三種情形），可隨時在 GitHub 上回溯查詢自動更新是否持續、正常運作。欄位僅含安全內容（執行時間、結果分類、fetch 退出碼、目前最新期別、總列數），**不含**本機路徑、認證權杖或原始錯誤輸出；完整輸出與錯誤堆疊只留在本機 `run.log`（不上傳）。commit 訊息形如 `run 2026-07-28 no_new_data`，故 GitHub 提交列表本身即為一份可快速掃視的執行概覽。
 
+## 失敗通知（寄信）
+
+`.github/workflows/run-alert.yml` 讀取 `data/run_history.csv`（不連工程會），失敗時讓 workflow 失敗，由 GitHub 寄信到帳號信箱：
+
+| 觸發 | 檢查 | 何時寄信 |
+|---|---|---|
+| 本機排程 push 歷程檔 | 最新一列的 `result` | 不是 `new_data` / `no_new_data`（如 `fetch_failed`、`consolidate_failed`） |
+| 每週二 20:00（台灣） | 最新一列距今多久 | 超過 8 天沒有執行紀錄（電腦沒開、排程沒觸發、push 失敗） |
+| 手動（Actions → 自動更新失敗警示 → Run workflow） | 兩項都檢查；勾選 `test_alert` 則寄一封測試信 | — |
+
+收不到信時，到 GitHub「Settings → Notifications → Actions」確認已勾選 Email。檢查邏輯在 `scripts/check_run_history.py`，本機可直接測：`python scripts/check_run_history.py all`。
+
 ## Power BI 連線（由使用者處理）
 
 以「Web」連接器讀取歷史表的 raw 網址：

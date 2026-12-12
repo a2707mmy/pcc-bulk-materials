@@ -1,0 +1,47 @@
+name: 自動更新失敗警示
+
+# 本機排程（工作排程器 PCC_BulkMaterials）每次執行都會在 data/run_history.csv 追加一列並 push。
+# 本 workflow 只讀 repo 內的歷程檔、不連工程會（境外 IP 會被擋）：
+#   push 進來    → 最新一列結果不是 new_data / no_new_data 就失敗
+#   每週二晚上   → 超過 8 天沒有新的執行紀錄（排程沒跑或 push 失敗）就失敗
+# workflow 失敗時，GitHub 依帳號通知設定（Settings → Notifications → Actions）寄信。
+
+on:
+  push:
+    branches: [main]
+    paths: [data/run_history.csv]
+  schedule:
+    - cron: "0 12 * * 2"   # 每週二 12:00 UTC（台灣 20:00）；排程週一執行，留一天補跑空間
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "寄一封測試通知（故意讓這次執行失敗）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ github.event_name == 'schedule' && '每週檢查：排程有沒有在跑' || '檢查自動更新結果' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            data/run_history.csv
+            scripts/check_run_history.py
+          sparse-checkout-cone-mode: false
+
+      - name: 測試通知
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_alert }}
+        run: |
+          echo "::error title=這是測試通知::手動觸發的測試，用來確認失敗通知信會寄到你的信箱；實際排程不受影響。"
+          exit 1
+
+      - name: 檢查執行歷程
+        env:
+          MODE: ${{ github.event_name == 'push' && 'result' || github.event_name == 'schedule' && 'heartbeat' || 'all' }}
+        run: python3 scripts/check_run_history.py "$MODE"
