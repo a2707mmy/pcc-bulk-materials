@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>大宗資材價格資料流程</title>
-<meta name="claude:search" content="一張簡單的流程架構圖，說明大宗資材價格資料從政府網站下載、在本機整理、上傳雲端，到 Power BI 報表更新的步驟。白底黑字的方塊與箭頭圖，分成政府網站、公司電腦、雲端、報表四個區塊。">
+<meta name="claude:search" content="一張簡單的流程架構圖，說明大宗資材價格資料從政府網站下載、在本機整理、上傳雲端，到 Power BI 報表更新的步驟。白底黑字的方塊與箭頭圖，分成政府網站、個人電腦、雲端、報表四個區塊。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
@@ -41,7 +41,7 @@ li{margin:6px 0}
 <p class="lead">每週自動跑一次，全程不需要人工操作。</p>
 
 <figure>
-<svg viewBox="0 0 1120 530" role="img" aria-label="流程圖（標示各步驟負責的程式）：工程會網站發布價格 PDF，公司電腦每週一自動下載並整理成價格表，上傳到 GitHub 雲端存放，Power BI 再從 GitHub 讀取並更新報表；失敗時 GitHub 寄信通知。">
+<svg viewBox="0 0 1120 530" role="img" aria-label="流程圖（標示各步驟負責的程式）：工程會網站發布價格 PDF，個人電腦每週一自動下載並整理成價格表，上傳到 GitHub 雲端存放，Power BI 再從 GitHub 讀取並更新報表；失敗時 GitHub 寄信通知。">
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
 </defs>
@@ -52,7 +52,7 @@ li{margin:6px 0}
 <rect class="zone" x="590" y="20" width="250" height="490" rx="14"/>
 <rect class="zone" x="870" y="20" width="240" height="490" rx="14"/>
 <text class="zt" x="120" y="52" text-anchor="middle">政府網站</text>
-<text class="zt" x="410" y="52" text-anchor="middle">公司電腦（台灣）</text>
+<text class="zt" x="410" y="52" text-anchor="middle">個人電腦</text>
 <text class="zt" x="715" y="52" text-anchor="middle">雲端（GitHub）</text>
 <text class="zt" x="990" y="52" text-anchor="middle">報表</text>
 
@@ -117,7 +117,7 @@ li{margin:6px 0}
 <line class="ln" x1="820" y1="265" x2="886" y2="265" marker-end="url(#a)"/>
 <text class="lbl" x="853" y="255" text-anchor="middle">定時讀取</text>
 </svg>
-<figcaption>為什麼要用公司電腦下載：工程會網站只接受台灣的網路連線，雲端主機連不上，所以由台灣的電腦下載，再上傳到雲端給 Power BI 讀取。</figcaption>
+<figcaption>為什麼要用個人電腦下載：工程會網站只接受台灣的網路連線，雲端主機連不上，所以由台灣的個人電腦下載，再上傳到雲端給 Power BI 讀取。</figcaption>
 </figure>
 
 <ol>
