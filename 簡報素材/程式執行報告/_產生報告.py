@@ -47,27 +47,27 @@ p2_left = card('code','程式碼：印出整理結果','consolidate_pdf.py，第
     shot('c1',[(1,'1',3),(7,'2',1),(18,'3',1)],W)) + ARROW + \
   card('run','執行結果','實際執行後的視窗',
     shot('r1',[(1,'1',3),(6,'2',6),(15,'3',1)],W))
-p2_right = '<h3>程式碼的每一行，都對應到畫面上的一行</h3><ul class="pts">' + \
+p2_right = '<h3>整理完成後，回報三件事</h3><ul class="pts">' + \
   li('1','<b>整理結果摘要</b>925 份價格表讀了 921 份，0 份出錯；共整理出 15,316 筆價格，涵蓋民國 103 年 1 月到 115 年 10 月，共 147 個月。') + \
   li('2','<b>每種材料各有幾筆</b>例如鋼筋 2,322 筆、預拌混凝土 4,944 筆。') + \
-  li('3','<b>總表已存好</b>畫面最後一行「已寫入」，表示整理好的總表已經存檔，可以上傳。') + '</ul>' + \
-  '<p class="note">另有 4 份民國 109 年的砂石價格表沒有讀到表格（畫面倒數第二段）。</p>'
+  li('3','<b>總表已存好</b>「已寫入」表示整理好的總表已經存檔，可以上傳。') + '</ul>' + \
+  '<p class="note">另有 4 份民國 109 年的砂石價格表沒有讀到表格。</p>'
 
 p3_left = card('code','程式碼：兩項自動檢查','check_run_history.py，第 57–80 行',
     shot('c2',[(3,'1',1),(19,'2',1)],W)) + ARROW + \
   card('run','執行結果','實際執行後的視窗', shot('r2',[(1,'1',2),(3,'2',2)],W))
 p3_right = '<h3>雲端自動做兩項檢查</h3><ul class="pts">' + \
   li('1','<b>每次上傳後：這次更新成功了嗎？</b>成功就印出「<mark>本次自動更新正常</mark>」；失敗則改印錯誤，並寄信通知。') + \
-  li('2','<b>每週二晚上：多久沒更新了？</b>不超過 8 天就印出「<mark>排程有在跑</mark>」，畫面顯示距上次 2.2 天；超過 8 天則寄信提醒。') + '</ul>' + \
+  li('2','<b>每週二晚上：多久沒更新了？</b>不超過 8 天就印出「<mark>排程有在跑</mark>」，這次距上次更新 2.2 天；超過 8 天則寄信提醒。') + '</ul>' + \
   '<p class="note">兩項都通過：12 月 12 日那次更新正常，資料已更新到民國 115 年 10 月。</p>'
 
 def page(num,ycls,title,sub,left,right):
-    return f'''<section class="page"><h1><b class="n{ycls}">{num}</b>{title}</h1><p class="sub">{sub}</p>
+    return f'''<section class="page"><h1><b class="n{ycls}">{num}</b>{title}</h1>{('<p class="sub">'+sub+'</p>') if sub else '<div style="height:6px"></div>'}
 <div class="row"><div class="left">{left}</div><div class="right">{right}</div></div></section>'''
 
-pages = page('1</b><b class="n">2','', '自動啟動與下載：電腦每週自己去工程會取得價格表','字母標記對應右邊的說明。',p1_left,p1_right) + \
-  page('3','','整理：把 925 份價格表變成一張總表','上面是程式碼，下面是執行後的視窗。相同數字的標記，是同一件事。',p2_left,p2_right) + \
-  page('4',' y','自動檢查：每次更新後，確認有沒有出問題','上面是程式碼，下面是執行後的視窗。相同數字的標記，是同一件事。',p3_left,p3_right)
+pages = page('1</b><b class="n">2','', '自動啟動與下載：電腦每週自己去工程會取得價格表','',p1_left,p1_right) + \
+  page('3','','整理：把 925 份價格表變成一張總表','',p2_left,p2_right) + \
+  page('4',' y','自動檢查：每次更新後，確認有沒有出問題','',p3_left,p3_right)
 
 css='''
 :root{color-scheme:light;--ink:#101418;--mute:#3f4851;--line:#cfd5db;--soft:#eef1f4;--key:#ffd84a;--term:#1e1e1e}
