@@ -1,7 +1,2 @@
-# 實際執行輸出（非示意）
-# 指令：python scripts/check_run_history.py all
-# 執行時間：2026-12-14，執行環境：Claude 雲端工作環境（Linux），讀取 data/run_history.csv
-
 ::notice title=本次自動更新正常::執行時間 2026-12-12 10:21（台灣）、結果 new_data、fetch 退出碼 0、目前最新期別 115-10
 ::notice title=排程有在跑::距上次執行 2.1 天。執行時間 2026-12-12 10:21（台灣）、結果 new_data、fetch 退出碼 0、目前最新期別 115-10
-（退出碼 0：0 = 正常、不寄信）
