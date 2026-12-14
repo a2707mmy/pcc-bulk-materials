@@ -44,7 +44,6 @@ li{margin:6px 0}
 <svg viewBox="0 0 1120 530" role="img" aria-label="流程圖（標示各步驟負責的程式）：工程會網站發布價格 PDF，個人電腦每週一自動下載並整理成價格表，上傳到 GitHub 雲端存放，Power BI 再從 GitHub 讀取並更新報表；失敗時 GitHub 寄信通知。">
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
-<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6a00"/></marker>
 </defs>
 
 <!-- 區塊 -->
@@ -103,10 +102,12 @@ li{margin:6px 0}
 <line class="ln dash" x1="715" y1="325" x2="715" y2="371" marker-end="url(#a)"/>
 
 <!-- 本機 → GitHub -->
-<polyline points="530,410 575,410 575,265 604,265" fill="none" stroke="#ff6a00" stroke-width="4" marker-end="url(#ao)"/>
-<rect x="549" y="296" width="52" height="82" rx="12" fill="#ff6a00" stroke="#ffffff" stroke-width="2.5"/>
-<text x="575" y="332" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#ffffff">自動</text>
-<text x="575" y="358" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#ffffff">上傳</text>
+<polyline points="530,410 575,410 575,265 596,265" fill="none" stroke="#101418" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="530,410 575,410 575,265 596,265" fill="none" stroke="#ffd84a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M592 253L608 265L592 277z" fill="#ffd84a" stroke="#101418" stroke-width="2" stroke-linejoin="round"/>
+<rect x="549" y="296" width="52" height="82" rx="12" fill="#ffd84a" stroke="#101418" stroke-width="2"/>
+<text x="575" y="332" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#101418">自動</text>
+<text x="575" y="358" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#101418">上傳</text>
 
 <!-- Power BI -->
 <rect class="key" x="890" y="205" width="200" height="120" rx="10"/>
