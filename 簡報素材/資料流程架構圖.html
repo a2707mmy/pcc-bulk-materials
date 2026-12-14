@@ -58,10 +58,9 @@ li{margin:6px 0}
 
 <!-- 工程會 -->
 <rect class="box" x="30" y="205" width="180" height="120" rx="10"/>
-<text class="t" x="120" y="240" text-anchor="middle">工程會網站</text>
-<text class="s" x="120" y="264" text-anchor="middle">每月發布 6 種材料</text>
-<text class="s" x="120" y="284" text-anchor="middle">價格 PDF</text>
-<rect x="84" y="293" width="71" height="24" rx="12" fill="var(--chip)"/><text class="c" x="120" y="310" text-anchor="middle" style="fill:currentColor">tec0404</text>
+<text class="t" x="120" y="252" text-anchor="middle">工程會網站</text>
+<text class="s" x="120" y="280" text-anchor="middle">每月發布 6 種材料</text>
+<text class="s" x="120" y="301" text-anchor="middle">價格 PDF</text>
 
 <!-- 本機三步 -->
 <rect class="box" x="290" y="75" width="240" height="110" rx="10"/>
@@ -99,7 +98,7 @@ li{margin:6px 0}
 <rect class="box dash" x="610" y="375" width="210" height="110" rx="10"/>
 <text class="t" x="715" y="405" text-anchor="middle">失敗時寄信通知</text>
 <text class="s" x="715" y="429" text-anchor="middle">或超過 8 天沒執行</text>
-<rect x="656" y="443" width="119" height="24" rx="12" fill="var(--chip)"/><text class="c" x="715" y="460" text-anchor="middle" style="fill:currentColor">run-alert.yml</text>
+<rect x="628" y="443" width="174" height="24" rx="12" fill="var(--chip)"/><text class="c" x="715" y="460" text-anchor="middle" style="fill:currentColor">check_run_history.py</text>
 <line class="ln dash" x1="715" y1="325" x2="715" y2="371" marker-end="url(#a)"/>
 
 <!-- 本機 → GitHub -->
@@ -125,7 +124,7 @@ li{margin:6px 0}
 <li><b>自動啟動</b>（<code>scripts/run_pipeline.ps1</code>）：電腦每週一早上 8 點自動執行；那時沒開機的話，下次開機後補跑。</li>
 <li><b>下載</b>（<code>src/fetch_pdf.py</code>）：到工程會網站抓鋼筋、H 型鋼、鋼板、砂石、預拌混凝土、瀝青混凝土 6 種價格 PDF。</li>
 <li><b>整理</b>（<code>src/consolidate_pdf.py</code>）：把 PDF 裡的價格讀出來，合併成一張歷史價格表。</li>
-<li><b>上傳</b>（<code>run_pipeline.ps1</code> 執行 git push；警示為 <code>.github/workflows/run-alert.yml</code>）：價格表和這次的執行結果一起存到 GitHub；失敗會寄信通知。</li>
+<li><b>上傳</b>（<code>run_pipeline.ps1</code> 執行 git push；警示檢查為 <code>scripts/check_run_history.py</code>）：價格表和這次的執行結果一起存到 GitHub；失敗會寄信通知。</li>
 <li><b>報表更新</b>（<code>powerbi/pcc-materials.pbip</code>）：Power BI 定時從 GitHub 讀取價格表，報表就是最新資料。</li>
 </ol>
 </main>
