@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#a4afb9);--zone:light-dark(#f1f3f5,#1a2027);--box:light-dark(#ffffff,#222a33);--key:#ffd84a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#a4afb9);--zone:light-dark(#f1f3f5,#1a2027);--box:light-dark(#ffffff,#222a33);--key:#ffd84a;--chip:light-dark(#e3e7eb,#333d48)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -28,6 +28,7 @@ svg text{fill:currentColor;font-family:"Noto Sans TC",system-ui,sans-serif}
 .t{font-size:18px;font-weight:700}
 .s{font-size:14px;fill:var(--mute)}
 .lbl{font-size:14px;font-weight:700}
+.c{font-size:13px;font-family:Consolas,"Cascadia Mono",Menlo,monospace!important;font-weight:700}
 .num{font-size:15px;font-weight:700;fill:var(--bg)}
 figcaption{margin-top:20px;color:var(--mute);max-width:75ch}
 ol{padding-left:1.3em;max-width:75ch}
@@ -40,85 +41,92 @@ li{margin:6px 0}
 <p class="lead">每週自動跑一次，全程不需要人工操作。</p>
 
 <figure>
-<svg viewBox="0 0 1120 470" role="img" aria-label="流程圖：工程會網站發布價格 PDF，公司電腦每週一自動下載並整理成價格表，上傳到 GitHub 雲端存放，Power BI 再從 GitHub 讀取並更新報表；失敗時 GitHub 寄信通知。">
+<svg viewBox="0 0 1120 530" role="img" aria-label="流程圖（標示各步驟負責的程式）：工程會網站發布價格 PDF，公司電腦每週一自動下載並整理成價格表，上傳到 GitHub 雲端存放，Power BI 再從 GitHub 讀取並更新報表；失敗時 GitHub 寄信通知。">
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
 </defs>
 
 <!-- 區塊 -->
-<rect class="zone" x="10" y="20" width="220" height="430" rx="14"/>
-<rect class="zone" x="260" y="20" width="300" height="430" rx="14"/>
-<rect class="zone" x="590" y="20" width="250" height="430" rx="14"/>
-<rect class="zone" x="870" y="20" width="240" height="430" rx="14"/>
+<rect class="zone" x="10" y="20" width="220" height="490" rx="14"/>
+<rect class="zone" x="260" y="20" width="300" height="490" rx="14"/>
+<rect class="zone" x="590" y="20" width="250" height="490" rx="14"/>
+<rect class="zone" x="870" y="20" width="240" height="490" rx="14"/>
 <text class="zt" x="120" y="52" text-anchor="middle">政府網站</text>
 <text class="zt" x="410" y="52" text-anchor="middle">公司電腦（台灣）</text>
 <text class="zt" x="715" y="52" text-anchor="middle">雲端（GitHub）</text>
 <text class="zt" x="990" y="52" text-anchor="middle">報表</text>
 
 <!-- 工程會 -->
-<rect class="box" x="30" y="190" width="180" height="100" rx="10"/>
-<text class="t" x="120" y="230" text-anchor="middle">工程會網站</text>
-<text class="s" x="120" y="256" text-anchor="middle">每月發布 6 種材料</text>
-<text class="s" x="120" y="276" text-anchor="middle">價格 PDF</text>
+<rect class="box" x="30" y="205" width="180" height="120" rx="10"/>
+<text class="t" x="120" y="240" text-anchor="middle">工程會網站</text>
+<text class="s" x="120" y="264" text-anchor="middle">每月發布 6 種材料</text>
+<text class="s" x="120" y="284" text-anchor="middle">價格 PDF</text>
+<rect x="84" y="293" width="71" height="24" rx="12" fill="var(--chip)"/><text class="c" x="120" y="310" text-anchor="middle" style="fill:currentColor">tec0404</text>
 
 <!-- 本機三步 -->
-<rect class="box" x="290" y="80" width="240" height="80" rx="10"/>
-<circle cx="316" cy="120" r="14" fill="currentColor"/><text class="num" x="316" y="125" text-anchor="middle">1</text>
-<text class="t" x="340" y="114">自動啟動</text>
-<text class="s" x="340" y="138">每週一 08:00 排程</text>
+<rect class="box" x="290" y="75" width="240" height="110" rx="10"/>
+<circle cx="316" cy="105" r="14" fill="currentColor"/><text class="num" x="316" y="110" text-anchor="middle">1</text>
+<text class="t" x="340" y="111">自動啟動</text>
+<text class="s" x="340" y="135">每週一 08:00 工作排程器</text>
+<rect x="340" y="148" width="142" height="24" rx="12" fill="var(--chip)"/><text class="c" x="411" y="165" text-anchor="middle" style="fill:currentColor">run_pipeline.ps1</text>
 
-<rect class="box" x="290" y="200" width="240" height="80" rx="10"/>
-<circle cx="316" cy="240" r="14" fill="currentColor"/><text class="num" x="316" y="245" text-anchor="middle">2</text>
-<text class="t" x="340" y="234">下載新的 PDF</text>
-<text class="s" x="340" y="258">已下載過的自動略過</text>
+<rect class="box" x="290" y="215" width="240" height="110" rx="10"/>
+<circle cx="316" cy="245" r="14" fill="currentColor"/><text class="num" x="316" y="250" text-anchor="middle">2</text>
+<text class="t" x="340" y="251">下載新的 PDF</text>
+<text class="s" x="340" y="275">已下載過的自動略過</text>
+<rect x="340" y="288" width="111" height="24" rx="12" fill="var(--chip)"/><text class="c" x="395" y="305" text-anchor="middle" style="fill:currentColor">fetch_pdf.py</text>
 
-<rect class="box" x="290" y="320" width="240" height="80" rx="10"/>
-<circle cx="316" cy="360" r="14" fill="currentColor"/><text class="num" x="316" y="365" text-anchor="middle">3</text>
-<text class="t" x="340" y="354">整理成一張價格表</text>
-<text class="s" x="340" y="378">讀出 PDF 裡的數字</text>
+<rect class="box" x="290" y="355" width="240" height="110" rx="10"/>
+<circle cx="316" cy="385" r="14" fill="currentColor"/><text class="num" x="316" y="390" text-anchor="middle">3</text>
+<text class="t" x="340" y="391">整理成一張價格表</text>
+<text class="s" x="340" y="415">讀出 PDF 裡的數字</text>
+<rect x="340" y="428" width="158" height="24" rx="12" fill="var(--chip)"/><text class="c" x="419" y="445" text-anchor="middle" style="fill:currentColor">consolidate_pdf.py</text>
 
-<line class="ln" x1="410" y1="160" x2="410" y2="196" marker-end="url(#a)"/>
-<line class="ln" x1="410" y1="280" x2="410" y2="316" marker-end="url(#a)"/>
+<line class="ln" x1="410" y1="185" x2="410" y2="211" marker-end="url(#a)"/>
+<line class="ln" x1="410" y1="325" x2="410" y2="351" marker-end="url(#a)"/>
 
 <!-- 工程會 → 下載 -->
-<line class="ln" x1="210" y1="240" x2="286" y2="240" marker-end="url(#a)"/>
-<text class="lbl" x="248" y="230" text-anchor="middle">下載</text>
+<line class="ln" x1="210" y1="265" x2="286" y2="265" marker-end="url(#a)"/>
+<text class="lbl" x="248" y="255" text-anchor="middle">下載</text>
 
 <!-- GitHub -->
-<rect class="box" x="610" y="190" width="210" height="100" rx="10"/>
-<circle cx="636" cy="216" r="14" fill="currentColor"/><text class="num" x="636" y="221" text-anchor="middle">4</text>
-<text class="t" x="715" y="246" text-anchor="middle">存放價格表</text>
-<text class="s" x="715" y="272" text-anchor="middle">＋每次執行紀錄</text>
+<rect class="box" x="610" y="205" width="210" height="120" rx="10"/>
+<circle cx="636" cy="231" r="14" fill="currentColor"/><text class="num" x="636" y="236" text-anchor="middle">4</text>
+<text class="t" x="715" y="257" text-anchor="middle">存放價格表</text>
+<text class="s" x="715" y="281" text-anchor="middle">＋每次執行紀錄</text>
+<rect x="626" y="293" width="178" height="24" rx="12" fill="var(--chip)"/><text class="c" x="715" y="310" text-anchor="middle" style="fill:currentColor">run_pipeline.ps1 推送</text>
 
-<rect class="box dash" x="610" y="340" width="210" height="70" rx="10"/>
-<text class="t" x="715" y="370" text-anchor="middle">失敗時寄信通知</text>
-<text class="s" x="715" y="394" text-anchor="middle">或超過 8 天沒執行</text>
-<line class="ln dash" x1="715" y1="290" x2="715" y2="336" marker-end="url(#a)"/>
+<rect class="box dash" x="610" y="375" width="210" height="110" rx="10"/>
+<text class="t" x="715" y="405" text-anchor="middle">失敗時寄信通知</text>
+<text class="s" x="715" y="429" text-anchor="middle">或超過 8 天沒執行</text>
+<rect x="656" y="443" width="119" height="24" rx="12" fill="var(--chip)"/><text class="c" x="715" y="460" text-anchor="middle" style="fill:currentColor">run-alert.yml</text>
+<line class="ln dash" x1="715" y1="325" x2="715" y2="371" marker-end="url(#a)"/>
 
 <!-- 本機 → GitHub -->
-<polyline class="ln" points="530,360 575,360 575,240 606,240" marker-end="url(#a)"/>
-<rect x="556" y="276" width="38" height="48" fill="var(--zone)"/>
-<text class="lbl" x="575" y="296" text-anchor="middle">自動</text>
-<text class="lbl" x="575" y="316" text-anchor="middle">上傳</text>
+<polyline class="ln" points="530,410 575,410 575,265 606,265" marker-end="url(#a)"/>
+<rect x="556" y="314" width="38" height="48" fill="var(--zone)"/>
+<text class="lbl" x="575" y="334" text-anchor="middle">自動</text>
+<text class="lbl" x="575" y="354" text-anchor="middle">上傳</text>
 
 <!-- Power BI -->
-<rect class="key" x="890" y="190" width="200" height="100" rx="10"/>
-<circle cx="916" cy="216" r="14" fill="#101418"/><text x="916" y="221" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#ffd84a">5</text>
-<text class="t keyt" x="990" y="246" text-anchor="middle">Power BI</text>
-<text class="s keyt" x="990" y="272" text-anchor="middle">讀取價格表、更新報表</text>
+<rect class="key" x="890" y="205" width="200" height="120" rx="10"/>
+<circle cx="916" cy="231" r="14" fill="#101418"/><text x="916" y="236" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#ffd84a">5</text>
+<text class="t keyt" x="990" y="257" text-anchor="middle">Power BI</text>
+<text class="s keyt" x="990" y="281" text-anchor="middle">讀取價格表、更新報表</text>
+<rect x="911" y="293" width="158" height="24" rx="12" fill="#101418"/><text class="c" x="990" y="310" text-anchor="middle" style="fill:#ffd84a">pcc-materials.pbip</text>
 
-<line class="ln" x1="820" y1="240" x2="886" y2="240" marker-end="url(#a)"/>
-<text class="lbl" x="853" y="230" text-anchor="middle">定時讀取</text>
+<line class="ln" x1="820" y1="265" x2="886" y2="265" marker-end="url(#a)"/>
+<text class="lbl" x="853" y="255" text-anchor="middle">定時讀取</text>
 </svg>
 <figcaption>為什麼要用公司電腦下載：工程會網站只接受台灣的網路連線，雲端主機連不上，所以由台灣的電腦下載，再上傳到雲端給 Power BI 讀取。</figcaption>
 </figure>
 
 <ol>
-<li><b>自動啟動</b>：電腦每週一早上 8 點自動執行；那時沒開機的話，下次開機後補跑。</li>
-<li><b>下載</b>：到工程會網站抓鋼筋、H 型鋼、鋼板、砂石、預拌混凝土、瀝青混凝土 6 種價格 PDF。</li>
-<li><b>整理</b>：把 PDF 裡的價格讀出來，合併成一張歷史價格表。</li>
-<li><b>上傳</b>：價格表和這次的執行結果一起存到 GitHub；失敗會寄信通知。</li>
-<li><b>報表更新</b>：Power BI 定時從 GitHub 讀取價格表，報表就是最新資料。</li>
+<li><b>自動啟動</b>（<code>scripts/run_pipeline.ps1</code>）：電腦每週一早上 8 點自動執行；那時沒開機的話，下次開機後補跑。</li>
+<li><b>下載</b>（<code>src/fetch_pdf.py</code>）：到工程會網站抓鋼筋、H 型鋼、鋼板、砂石、預拌混凝土、瀝青混凝土 6 種價格 PDF。</li>
+<li><b>整理</b>（<code>src/consolidate_pdf.py</code>）：把 PDF 裡的價格讀出來，合併成一張歷史價格表。</li>
+<li><b>上傳</b>（<code>run_pipeline.ps1</code> 執行 git push；警示為 <code>.github/workflows/run-alert.yml</code>）：價格表和這次的執行結果一起存到 GitHub；失敗會寄信通知。</li>
+<li><b>報表更新</b>（<code>powerbi/pcc-materials.pbip</code>）：Power BI 定時從 GitHub 讀取價格表，報表就是最新資料。</li>
 </ol>
 </main>
 </body>
