@@ -4,10 +4,11 @@ D=sys.argv[1]
 def dims(n):
     im=Image.open(f'{D}/{n}.png'); return im.size
 ROWS={'c1':22,'r1':16,'c2':24,'r2':5,'c3':27,'c4a':13,'c4b':4,'r0':13}
-# 各截圖第 0 行的上緣位移與行高（px，依 Windows 截圖實測）：
-#   VS Code（c*）：行高 20，裁切時保留上方 2px 空白 → 位移 2
-#   PowerShell 主控台（r*）：字元格高 16，從第 0 列上緣裁起 → 位移 0
-GEOM={'c1':(2,20),'c2':(2,20),'c3':(2,20),'c4a':(2,20),'c4b':(2,20),
+# 各截圖「第 0 行上方的行間空白」位置與行高（px，依 Windows 截圖實測）。
+# 黃色範圍的上下邊界都落在行與行之間的空白處，不會壓到上一行或下一行的字：
+#   VS Code（c*）：行高 20；每行的字在該行上方 17px 內，行與行之間空 3px → 邊界在 20×n
+#   PowerShell 主控台（r*）：字元格高 16；格與格之間只空 1px → 邊界在 16×n
+GEOM={'c1':(0,20),'c2':(0,20),'c3':(0,20),'c4a':(0,20),'c4b':(0,20),
       'r0':(0,16),'r1':(0,16),'r2':(0,16)}
 
 def shot(n,marks,width):
@@ -18,7 +19,7 @@ def shot(n,marks,width):
     for r,lab,span,*rest in marks:
         col=rest[0] if rest else 0
         top=(off+r*lh)/h*100; ht=lh*span/h*100
-        out+=(f'<i class="band" style="top:calc({top:.2f}% - 2px);height:calc({ht:.2f}% + 4px);right:-{34+col*26}px"></i>'
+        out+=(f'<i class="band" style="top:{top:.3f}%;height:{ht:.3f}%;right:-{34+col*26}px"></i>'
               f'<b class="mk" style="top:calc({top+ht/2:.2f}% - 11px);right:-{30+col*26}px">{lab}</b>')
     return out+'</div>'
 
@@ -100,7 +101,7 @@ h1 b.n.y{background:var(--key);color:var(--ink);outline:2px solid var(--ink)}
 .shot{position:relative;margin:0 auto}
 .shot img{display:block;width:100%}
 .gap{height:2px}
-.band{position:absolute;left:-6px;right:-34px;background:rgba(255,216,74,.09);border-left:4px solid var(--key);border-top:1px solid rgba(255,216,74,.45);border-bottom:1px solid rgba(255,216,74,.45)}
+.band{position:absolute;left:-6px;right:-34px;background:rgba(255,216,74,.09);border-left:4px solid var(--key)}
 .mk{position:absolute;right:-30px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--key);color:var(--ink);font-size:12.5px;font-weight:700;border:1.5px solid var(--ink)}
 .mk.s{position:static;flex:none;margin-top:1px}
 .arrow{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;margin:0 auto 5px;background:var(--key);border:1.5px solid var(--ink);border-radius:20px;padding:2px 14px;width:max-content}
