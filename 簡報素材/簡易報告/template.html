@@ -55,15 +55,13 @@ tr.hl td{background:var(--key);font-weight:700}
 <h1>大宗資材價格：每週自動更新，不需人工</h1>
 <p class="lead">過去要到工程會網站找價格表、抄寫、整理，再更新報表。現在這些工作由電腦每週自動完成，Power BI 報表隨時是最新的價格。</p>
 <img src="flow.png" alt="流程圖：工程會網站、個人電腦自動下載與整理、上傳雲端、Power BI 更新報表">
-<p class="cap">整個流程分 5 個步驟。方塊下方的英文標籤是維護人員用的名稱，閱讀時可以略過。</p>
-<ul class="steps">
+<ul class="steps" style="margin-top:18px">
 <li><b class="n">1</b><span><b>自動啟動</b>：每週一早上 8 點，電腦自動開始工作；當天沒開機的話，下次開機時補做。</span></li>
 <li><b class="n">2</b><span><b>下載價格表</b>：到工程會網站，取得鋼筋、H 型鋼、鋼板、砂石、預拌混凝土、瀝青混凝土 6 種材料的最新價格表。已經取得過的不會重複下載。</span></li>
 <li><b class="n">3</b><span><b>整理</b>：把價格表裡的數字讀出來，整理成一張可以比較、分析的總表。</span></li>
 <li class="y"><b class="n">4</b><span><b>自動上傳</b>：總表自動存到雲端，每次做了什麼也一併記錄；出問題時會自動寄信通知。</span></li>
 <li class="y"><b class="n">5</b><span><b>報表更新</b>：Power BI 每天中午從雲端讀取總表，報表就是最新價格。</span></li>
 </ul>
-<p class="note"><b>為什麼要用個人電腦下載？</b>工程會網站只接受台灣的網路連線，國外的雲端主機連不上，所以下載這一步由台灣的個人電腦完成，再交給雲端。</p>
 </section>
 
 <section class="page">
@@ -79,7 +77,6 @@ tr.hl td{background:var(--key);font-weight:700}
 <thead><tr><th>期別</th><th>材料</th><th>規格</th><th>地區</th><th style="text-align:right">價格（元／噸）</th></tr></thead>
 <tbody>{{TABLE}}</tbody>
 </table>
-<p class="cap">原始表的 6 種規格 × 3 個地區，整理成 18 筆資料，數字與上表逐筆相同（黃色那列就是上表左上角的 18,750）。每筆都標上期別、材料與地區，12 年來 6 種材料的價格就能放在同一張表裡比較。</p>
 </section>
 
 <section class="page">
@@ -100,7 +97,7 @@ tr.hl td{background:var(--key);font-weight:700}
 <div><b>有新資料 {{OK}} 次</b><span>工程會公布新一期價格後，下一次自動執行就取得，並更新總表。</span></div>
 <div><b>沒有新資料 {{IDLE}} 次</b><span>工程會還沒公布新一期，電腦檢查後就結束。這是正常情況，不會更動任何資料。</span></div>
 <div><b>失敗 {{BAD}} 次</b><span>11/9～12/7 連續 5 次。原因是工程會網站更換了連線用的安全設定，電腦因此連不上。12 月調整後，12/12 恢復正常，並一次補上 10 月的價格。</span></div>
-<div><b>之後的改善</b><span>12 月起加上自動寄信：執行失敗，或超過 8 天沒有執行紀錄，都會寄信通知，不會再悄悄中斷好幾週。</span></div>
+<div><b>之後的改善</b><span>12 月起加上自動寄信通知，全程有人把關：只要有一次執行失敗，當下就寄信通知負責人；就算電腦整週沒開機、完全沒有執行，超過 8 天也會主動寄信提醒。任何中斷都能在一週內被發現並處理，不會再發生連續好幾週沒人察覺的情況。</span></div>
 </div>
 
 <p class="foot">日期為台灣時間。圖中沒有出現的週次，當週沒有執行紀錄。</p>
