@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程式碼與執行畫面</title>
+<meta name="claude:search" content="三頁橫式 A4 報告，並列大宗資材價格自動更新流程中各步驟的程式碼截圖與實際執行畫面，並用白話說明每段程式做什麼、執行結果代表什麼。深色終端機截圖配白底說明文字，黃色標示重點。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#101418;--mute:#3f4851;--line:#cfd5db;--soft:#eef1f4;--key:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#d9dee3;color:var(--ink);font:14px/1.6 "Noto Sans TC",system-ui,sans-serif}
+.page{width:297mm;height:210mm;overflow:hidden;margin:12px auto;background:#fff;padding:11mm 13mm 9mm;display:flex;flex-direction:column;box-shadow:0 2px 10px #0002}
+h1{font-size:24px;line-height:1.2;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h1 b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;flex:none}
+h1 b.y{background:var(--key);color:var(--ink);outline:2px solid var(--ink)}
+.sub{color:var(--mute);margin:0 0 8px}
+.lbl{font-size:13px;font-weight:700;margin:6px 0 3px}
+.lbl span{font-weight:400;color:var(--mute)}
+img{display:block;border-radius:4px}
+.row{display:flex;gap:9mm;flex:1}
+.row>.imgs{flex:none}
+.row>.txt{flex:1}
+.txt h3{font-size:15px;margin:6px 0 4px}
+.txt ul{margin:0 0 6px;padding-left:1.2em}
+.txt li{margin:3px 0}
+mark{background:var(--key);padding:0 3px;border-radius:2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm;margin-top:auto;padding-top:5px}
+.cards div{border-top:3px solid var(--ink);padding-top:4px;font-size:13px;line-height:1.5}
+.cards b{display:block;font-size:14px}
+.foot{font-size:11px;color:var(--mute);margin-top:auto;padding-top:6px}
+.note{background:var(--soft);border-radius:6px;padding:8px 10px;font-size:13px;margin-top:8px}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always}}
+@page{size:A4 landscape;margin:0}
+</style>
+</head>
+<body>
+
+<section class="page">
+<h1><b>1</b><b>2</b>自動啟動與下載：電腦每週自己去工程會取得價格表</h1>
+<p class="sub">這兩段在個人電腦上執行。本頁只放程式碼；執行畫面要在那台 Windows 電腦上取得，尚未收錄。</p>
+<div class="row">
+<div class="imgs">
+<p class="lbl">① 自動啟動的主流程 <span>run_pipeline.ps1，第 22–34 行、第 56–59 行</span></p>
+<img src="c4a.png" style="width:148mm" alt="自動啟動程式第22到34行">
+<img src="c4b.png" style="width:155mm;margin-top:3px" alt="自動啟動程式第56到59行">
+<p class="lbl">② 下載價格表 <span>fetch_pdf.py，第 131–157 行</span></p>
+<img src="c3.png" style="width:138mm" alt="下載程式第131到158行">
+</div>
+<div class="txt">
+<h3>① 每週一早上，依序做完所有步驟</h3>
+<ul>
+<li>第 22–23 行：先去<mark>下載</mark>新的價格表。</li>
+<li>第 28–34 行：依下載結果決定下一步：有新資料才整理；沒有新資料或失敗，就記下結果。</li>
+<li>第 56–59 行：最後把資料和這次的紀錄<mark>上傳到雲端</mark>。</li>
+</ul>
+<h3>② 一份一份下載，不重複、不中斷</h3>
+<ul>
+<li>第 133–135 行：已經下載過的價格表直接略過。</li>
+<li>第 138–141 行：某一份下載失敗，記下來後繼續下一份，不會整批中斷。</li>
+<li>第 151 行：每下載一份先停 0.15 秒，避免造成政府網站負擔。</li>
+<li>第 155 行：最後印出「完成：新增幾份、已存在幾份、失敗幾份」。</li>
+</ul>
+</div>
+</div>
+<p class="foot">程式碼畫面為 2026-12-14 以文字編輯器開啟原始檔的擷取。</p>
+</section>
+
+<section class="page">
+<h1><b>3</b>整理：把 925 份價格表變成一張總表</h1>
+<p class="sub">上面是程式碼的最後一段，負責把整理結果印出來；下面是實際執行後的畫面。程式碼每一行印出的內容，都能在執行畫面上找到。</p>
+<p class="lbl">程式碼 <span>consolidate_pdf.py，第 321–341 行</span></p>
+<img src="c1.png" style="width:194mm" alt="整理程式第321到341行">
+<p class="lbl">執行畫面 <span>實際執行後的視窗</span></p>
+<img src="r1.png" style="width:199mm" alt="整理程式執行結果">
+<div class="cards">
+<div><b>925 份讀了 921 份，0 份出錯</b>程式碼第 322 行印出第一行結果。另有 4 份民國 109 年的砂石價格表沒有讀到表格。</div>
+<div><b>15,316 筆價格、147 個月</b>第 323 行印出：從民國 103 年 1 月到 115 年 10 月。第 328 行接著列出每種材料各有幾筆。</div>
+<div><b>總表已存好</b>第 339 行印出最後一行「已寫入」，表示整理好的總表已經存檔，可以上傳。</div>
+</div>
+<p class="foot">畫面擷取自 Claude 雲端 Linux 環境（2026-12-14），所以路徑與指令跟 Windows 電腦上不同；整理出的總表與現有資料完全相同。</p>
+</section>
+
+<section class="page">
+<h1><b class="y">4</b>自動檢查：每次更新後，確認有沒有出問題</h1>
+<p class="sub">雲端會自動做兩項檢查：每次上傳後檢查這次的結果，每週二晚上再檢查多久沒更新。左邊是檢查用的程式碼，下方是兩項一起執行後的畫面。</p>
+<div class="row">
+<div class="imgs">
+<p class="lbl">程式碼 <span>check_run_history.py，第 57–80 行</span></p>
+<img src="c2.png" style="width:172mm" alt="檢查程式第57到80行">
+<p class="lbl">執行畫面 <span>實際執行後的視窗</span></p>
+<img src="r2.png" style="width:189mm" alt="檢查程式執行結果">
+</div>
+<div class="txt">
+<h3>檢查一（每次上傳後）：這次更新成功了嗎？</h3>
+<ul>
+<li>第 59–61 行：結果正常，就印出「<mark>本次自動更新正常</mark>」。執行畫面第 1 則就是這句。</li>
+<li>第 62–64 行：如果失敗，改印出錯誤，並寄信通知。</li>
+</ul>
+<h3>檢查二（每週二晚上）：多久沒更新了？</h3>
+<ul>
+<li>第 73–77 行：距離上次更新不超過 8 天，就印出「<mark>排程有在跑</mark>」。執行畫面第 2 則顯示距上次 2.2 天。</li>
+<li>第 78–80 行：超過 8 天沒有更新，改印出錯誤，並寄信提醒。</li>
+</ul>
+<p class="note">兩項檢查都通過，代表 12 月 12 日那次更新正常，資料已更新到民國 115 年 10 月。</p>
+</div>
+</div>
+<p class="foot">畫面擷取自 Claude 雲端 Linux 環境（2026-12-14）。在雲端自動檢查時，同樣的訊息會顯示在執行結果頁上。</p>
+</section>
+
+</body>
+</html>
