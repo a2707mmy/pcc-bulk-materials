@@ -19,7 +19,8 @@ def shot(n,marks,width):
     for r,lab,span,*rest in marks:
         col=rest[0] if rest else 0
         top=(off+r*lh)/h*100; ht=lh*span/h*100
-        out+=(f'<i class="band" style="top:{top:.3f}%;height:{ht:.3f}%;right:-{34+col*26}px"></i>'
+        # 上緣內縮 1px：相鄰兩個範圍之間留一條原本的背景當分隔（只少塗、不蓋字）
+        out+=(f'<i class="band" style="top:calc({top:.3f}% + 1px);height:calc({ht:.3f}% - 1px);right:-{34+col*26}px"></i>'
               f'<b class="mk" style="top:calc({top+ht/2:.2f}% - 11px);right:-{30+col*26}px">{lab}</b>')
     return out+'</div>'
 
@@ -101,7 +102,7 @@ h1 b.n.y{background:var(--key);color:var(--ink);outline:2px solid var(--ink)}
 .shot{position:relative;margin:0 auto}
 .shot img{display:block;width:100%}
 .gap{height:2px}
-.band{position:absolute;left:-6px;right:-34px;background:rgba(255,216,74,.09);border-left:4px solid var(--key)}
+.band{position:absolute;left:-6px;right:-34px;background:#4a3b0c;mix-blend-mode:lighten;border-left:4px solid var(--key)}
 .mk{position:absolute;right:-30px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--key);color:var(--ink);font-size:12.5px;font-weight:700;border:1.5px solid var(--ink)}
 .mk.s{position:static;flex:none;margin-top:1px}
 .arrow{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;margin:0 auto 5px;background:var(--key);border:1.5px solid var(--ink);border-radius:20px;padding:2px 14px;width:max-content}
