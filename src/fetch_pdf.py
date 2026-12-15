@@ -116,6 +116,17 @@ def main() -> int:
         return 1
     wanted = select_wanted(catalog, prefixes, api.get("business_type"))
     print(f"目錄 {len(catalog)} 筆；符合 6 系列趨勢 PDF：{len(wanted)} 筆")
+    if not wanted:
+        # 一筆都對不上：多半是工程會改了檔名前綴、businessType 或目錄格式。
+        # 若照舊回報「無新檔」（退出碼 2），會被當成正常而悄悄停更，故視為失敗。
+        print("[FAIL] 目錄中找不到任何符合的趨勢 PDF：請檢查 sources.yaml 的 "
+              "name_prefix / business_type 是否仍與工程會目錄一致", file=sys.stderr)
+        return 1
+    found = {mat for mat, _, _ in wanted}
+    for _, mat in prefixes:
+        if mat not in found:
+            # 單一系列對不上不中斷其他系列；停更由雲端「資料過舊」檢查寄信
+            print(f"[WARN] 目錄中找不到「{mat}」的趨勢 PDF（檔名前綴可能已變更）", file=sys.stderr)
 
     PDF_RAW_DIR.mkdir(parents=True, exist_ok=True)
     manifest_path = PDF_RAW_DIR / "_manifest.json"

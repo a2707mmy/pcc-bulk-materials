@@ -39,7 +39,7 @@ python src/consolidate_pdf.py      # 辨識彙整 → data/history/material_pric
 python src/consolidate_pdf.py --dry  # 只印報告、不寫檔（驗證用）
 ```
 
-`fetch_pdf.py` 退出碼：`0`=有新檔寫入、`2`=清單內全部已存在（無新檔）、`1`=有下載失敗（告警）。
+`fetch_pdf.py` 退出碼：`0`=有新檔寫入、`2`=清單內全部已存在（無新檔）、`1`=有下載失敗，或目錄中一筆符合的趨勢 PDF 都找不到（告警）。單一材料找不到只在 `run.log` 記 `[WARN]`，停更由「資料過舊」檢查寄信。
 
 ## 每週自動執行（Windows 工作排程器）
 
@@ -77,6 +77,7 @@ Get-Content 'D:\Power BI\run.log' -Tail 20 -Encoding UTF8  # 看本機執行日�
 |---|---|---|
 | 本機排程 push 歷程檔 | 最新一列的 `result` | 不是 `new_data` / `no_new_data`（如 `fetch_failed`、`consolidate_failed`） |
 | 每週二 20:00（台灣） | 最新一列距今多久 | 超過 8 天沒有執行紀錄（電腦沒開、排程沒觸發、push 失敗） |
+| 以上每次都會一併檢查 | `data/history/material_price_history.csv` 各材料最新期別 | 任一材料落後當月超過 3 個月（如工程會改了檔名，程式找不到新檔卻一直回報 `no_new_data`） |
 | 手動（Actions → 自動更新失敗警示 → Run workflow） | 兩項都檢查；勾選 `test_alert` 則寄一封測試信 | — |
 
 收不到信時，到 GitHub「Settings → Notifications → Actions」確認已勾選 Email。檢查邏輯在 `scripts/check_run_history.py`，本機可直接測：`python scripts/check_run_history.py all`。
