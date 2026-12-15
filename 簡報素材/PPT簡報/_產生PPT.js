@@ -1,0 +1,356 @@
+// 產生「大宗資材價格自動更新」PPT（與動畫簡報同架構；每一句配音 = 一次點擊動畫）
+// 用法：NODE_PATH=<含 pptxgenjs、jszip 的 node_modules> node _產生PPT.js <輸出.pptx> <apply_theme.js 路徑>
+const path = require('path');
+const fs = require('fs');
+const pptxgen = require('pptxgenjs');
+const JSZip = require('jszip');
+
+const OUT = process.argv[2];
+const { applyTheme } = require(process.argv[3]);
+const IMG = path.join(__dirname, '..', '動畫簡報', 'img');
+const SCRIPT = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '動畫簡報', 'index.html'), 'utf8')
+  .match(/<script id="script" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+
+const FONT = 'Microsoft JhengHei';
+const THEME = {
+  name: 'PCC 大宗資材', headFontFace: FONT, bodyFontFace: FONT,
+  colors: { dk1: '101418', lt1: 'FFFFFF', dk2: '3F4851', lt2: 'E3E7EB', accent1: 'FFD84A', accent2: '6B7580',
+    accent3: 'D7DCE1', accent4: '1F1F1F', accent5: '8A949E', accent6: 'F3F5F7', hlink: '3F4851', folHlink: '6B7580' },
+};
+const INK = '101418', MUTE = '3F4851', ZONE = 'E3E7EB', CHIP = 'D7DCE1', KEY = 'FFD84A', CODE = '6B7580', TERM = '1F1F1F', RUNBG = '0C0C0C', PHB = '8A949E', PHF = 'F3F5F7';
+
+const P = px => px / 144;            // 1920×1080 px → 13.333×7.5 in
+const PT = px => px / 2;              // 字級：1px = 0.5pt
+
+const pres = new pptxgen();
+pres.layout = 'LAYOUT_WIDE';
+pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
+pres.title = '大宗資材價格自動更新';
+
+pres.defineSlideMaster({ title: 'COVER', background: { color: 'FFFFFF' }, objects: [] });
+pres.defineSlideMaster({
+  title: 'TITLE_ONLY', background: { color: 'FFFFFF' },
+  objects: [{ placeholder: { options: { name: 'title', type: 'title', x: P(80), y: P(52), w: P(1500), h: P(84), fontSize: 28, bold: true, color: INK, align: 'left', valign: 'middle', margin: 0 }, text: '' } }],
+});
+pres.defineSlideMaster({
+  title: 'TITLE_NUM', background: { color: 'FFFFFF' },
+  objects: [{ placeholder: { options: { name: 'title', type: 'title', x: P(178), y: P(52), w: P(1400), h: P(84), fontSize: 28, bold: true, color: INK, align: 'left', valign: 'middle', margin: 0 }, text: '' } }],
+});
+
+// ---------- 小工具 ----------
+let cur, uid = 0;
+const nm = s => `${s}_${++uid}`;
+function T(text, x, y, w, h, o = {}) {
+  const name = nm(o.name || 'txt');
+  cur.addText(text, { x: P(x), y: P(y), w: P(w), h: P(h), fontSize: PT(o.size || 30), bold: !!o.bold, color: o.color || INK,
+    align: o.align || 'left', valign: o.valign || 'top', margin: 0, isTextBox: true, fontFace: o.font, objectName: name,
+    fill: o.fill ? { color: o.fill } : undefined, paraSpaceAfter: o.psa, lineSpacingMultiple: o.lsm, fit: 'none' });
+  return name;
+}
+function R(x, y, w, h, o = {}) {
+  const name = nm(o.name || 'shape');
+  cur.addShape(o.round === 0 ? pres.ShapeType.rect : pres.ShapeType.roundRect, {
+    x: P(x), y: P(y), w: P(w), h: P(h), rectRadius: o.round === 0 ? undefined : (o.round || 0.1),
+    fill: o.fill ? { color: o.fill, transparency: o.tr || 0 } : { type: 'none' },
+    line: o.line ? { color: o.line, width: o.lw || 1.5, dashType: o.dash || 'solid' } : { type: 'none' }, objectName: name });
+  return name;
+}
+function C(x, y, d, o = {}) {   // 圓形 + 文字
+  const name = nm(o.name || 'dot');
+  cur.addText(o.text || '', { shape: pres.ShapeType.ellipse, x: P(x), y: P(y), w: P(d), h: P(d), fill: { color: o.fill || INK },
+    line: o.line ? { color: o.line, width: o.lw || 1.5 } : { type: 'none' }, color: o.color || 'FFFFFF', fontSize: PT(o.size || 30),
+    bold: true, align: 'center', valign: 'middle', margin: 0, objectName: name });
+  return name;
+}
+function L(x1, y1, x2, y2, o = {}) {
+  const name = nm(o.name || 'line');
+  cur.addShape(pres.ShapeType.line, { x: P(Math.min(x1, x2)), y: P(Math.min(y1, y2)), w: P(Math.abs(x2 - x1)), h: P(Math.abs(y2 - y1)),
+    flipH: x2 < x1, flipV: y2 < y1, line: { color: o.color || INK, width: o.w || 1.8, dashType: o.dash || 'solid', endArrowType: o.arrow ? 'triangle' : undefined },
+    objectName: name });
+  return name;
+}
+function I(file, x, y, w, h) {
+  const name = nm('img');
+  cur.addImage({ path: path.join(IMG, file), x: P(x), y: P(y), w: P(w), h: P(h), objectName: name, altText: file });
+  return name;
+}
+function pill(text, x, y, o = {}) {   // 標籤（圓角）
+  const w = o.w || (text.length * (o.size || 30) * 0.98 + 48);
+  const name = nm('pill');
+  cur.addText(text, { shape: pres.ShapeType.roundRect, rectRadius: P((o.h || 56) / 2), x: P(x), y: P(y), w: P(w), h: P(o.h || 56),
+    fill: { color: o.fill || ZONE }, line: o.line ? { color: o.line, width: o.lw || 2 } : { type: 'none' }, color: o.color || INK,
+    fontSize: PT(o.size || 30), bold: true, align: 'center', valign: 'middle', margin: 0, objectName: name });
+  return { name, w };
+}
+function header(num, title, opt = {}) {
+  const names = [];
+  if (num) names.push(C(80, 56, 76, { text: String(num), fill: opt.yellow ? KEY : INK, color: opt.yellow ? INK : 'FFFFFF', size: 42, line: opt.yellow ? INK : undefined, lw: 2 }));
+  cur.addText(title, { placeholder: 'title' });
+  return names;
+}
+function ph(x, y, w, h, title, sub) {   // 待補畫面
+  return [R(x, y, w, h, { fill: PHF, line: PHB, lw: 2.5, dash: 'dash', round: 0.06 }),
+    T(title, x, y + h / 2 - 46, w, 44, { size: 30, bold: true, align: 'center' }),
+    T(sub, x, y + h / 2 + 4, w, 40, { size: 24, color: MUTE, align: 'center' })];
+}
+// 截圖卡片：kind = code / run；回傳 { names, bands:{label:[names]}, h }
+function card(kind, x, y, w, title, sub, shots, pad = [12, 54, 12, 14]) {
+  const run = kind === 'run', border = run ? KEY : CODE;
+  const bodyW = w - 8 - pad[1] - pad[3];
+  let ih = 0; for (const s of shots) ih += Math.round(bodyW * s.h / s.w) + (ih ? 4 : 0);
+  const h = 8 + 44 + pad[0] + ih + pad[2];
+  const names = [R(x, y, w, h, { fill: run ? RUNBG : TERM, line: border, lw: 3, round: 0.03 }),
+    R(x + 2, y + 2, w - 4, 44, { fill: border, round: 0 })];
+  names.push(T([{ text: title + '　', options: { bold: true } }, { text: sub, options: { bold: false, fontSize: PT(21) } }],
+    x + 18, y + 2, w - 36, 44, { size: 24, color: run ? INK : 'FFFFFF', valign: 'middle', name: 'bar' }));
+  const bands = {};
+  let iy = y + 4 + 44 + pad[0];
+  for (const s of shots) {
+    const iw = bodyW, ihh = Math.round(bodyW * s.h / s.w), k = iw / s.w, ix = x + 4 + pad[3];
+    names.push(I(s.file, ix, iy, iw, ihh));
+    for (const b of s.bands || []) {
+      const by = iy + s.lh * b.row * k, bh = s.lh * b.span * k;
+      const bn = [R(ix - 8, by, iw + 8 + pad[1] - 6, bh, { fill: KEY, tr: 82, round: 0 }), R(ix - 8, by, 6, bh, { fill: KEY, round: 0 })];
+      const d = 34, mx = ix + iw + pad[1] - 6 - 4 - d - (b.col || 0) * 40;
+      bn.push(C(mx, by + bh / 2 - d / 2, d, { text: b.label, fill: KEY, color: INK, size: 21, line: INK, lw: 1.5 }));
+      (bands[b.key || b.label] = bands[b.key || b.label] || []).push(...bn);
+    }
+    iy += ihh + 4;
+  }
+  return { names, bands, h };
+}
+function arrowPill(x, y) {
+  const r = pill('↓  執行後，視窗顯示的結果', x, y, { fill: KEY, line: INK, lw: 2, size: 24, h: 44, w: 400 });
+  return r.name;
+}
+function point(x, y, w, mk, text, small) {
+  const n = [C(x, y, 48, { text: mk, fill: KEY, color: INK, size: 28, line: INK, lw: 2 })];
+  const runs = [{ text, options: { bold: true, fontSize: PT(32) } }];
+  if (small) runs.push({ text: '\n' + small, options: { bold: false, fontSize: PT(24), color: MUTE } });
+  n.push(T(runs, x + 64, y + 2, w - 64, small ? 84 : 48, { size: 32, lsm: 1.0 }));
+  return n;
+}
+function stat(x, y, w, h, label, big, unit, foot, yellow) {
+  const n = [R(x, y, w, h, { fill: yellow ? KEY : ZONE, line: yellow ? INK : undefined, lw: 2.5, round: 0.1 })];
+  n.push(T(label, x + 30, y + 20, w - 60, 40, { size: 30, bold: true, color: yellow ? INK : MUTE }));
+  n.push(T([{ text: big, options: { fontSize: PT(92), bold: true } }, { text: unit ? ' ' + unit : '', options: { fontSize: PT(46), bold: true, color: yellow ? INK : MUTE } }],
+    x + 30, y + 58, w - 60, 110, { valign: 'middle' }));
+  if (foot) n.push(T(foot, x + 30, y + h - 54, w - 60, 40, { size: 28, bold: true, color: MUTE }));
+  return n;
+}
+
+const slides = [];   // { id, clicks:[[names]] }
+function newSlide(id, master) {
+  cur = pres.addSlide({ masterName: master });
+  const s = { id, clicks: [], slide: cur }; slides.push(s); return s;
+}
+function notes(s) {
+  const ls = SCRIPT[s.id];
+  s.slide.addNotes(ls.map((t, i) => `${i === 0 ? '【進入此頁】' : `【點擊 ${i}】`}${t}`).join('\n'));
+}
+
+// ========== 1. 開場 ==========
+let s = newSlide('s1', 'COVER');
+T('工程會 tec0404 大宗資材價格', 160, 240, 1400, 60, { size: 44, bold: true, color: MUTE });
+cur.addText([{ text: '從下載到 Power BI', options: { breakLine: true } }, { text: '每週 ' }, { text: '自動更新', options: { highlight: 'FFD84A' } }],
+  { x: P(160), y: P(310), w: P(1500), h: P(300), fontSize: PT(118), bold: true, color: INK, margin: 0, isTextBox: true, valign: 'top', lineSpacingMultiple: 1.0, objectName: 'cover_title' });
+{
+  const c = []; let x = 160;
+  for (const [t, y] of [['工程會網站'], ['→'], ['個人電腦'], ['→'], ['雲端（GitHub）'], ['→'], ['Power BI 報表', 1]]) {
+    if (t === '→') { c.push(T('→', x, 726, 40, 50, { size: 36 })); x += 58; continue; }
+    const r = pill(t, x, 720, { fill: y ? KEY : ZONE, line: y ? INK : undefined, lw: 2 }); c.push(r.name); x += r.w + 18;
+  }
+  s.clicks.push(c);
+}
+notes(s);
+
+// ========== 2. 整個流程（原生圖形重畫架構圖） ==========
+s = newSlide('s2', 'TITLE_ONLY'); header(null, '整個流程');
+{
+  const K = 1620 / 1120, OX = 150, OY = 170;
+  const X = u => OX + u * K, Y = u => OY + u * K, S = u => u * K;
+  const tx = (t, x, y, sz, o = {}) => {   // SVG 文字（基線 y）
+    const fs = sz * K, w = o.w || S(220);
+    const left = o.anchor === 'middle' ? X(x) - w / 2 : X(x);
+    return T(t, left, Y(y) - fs * 0.95, w, fs * 1.3, { size: fs, bold: o.bold, color: o.color || INK, align: o.anchor === 'middle' ? 'center' : 'left', font: o.font });
+  };
+  const chip = (x, y, w, t, dark) => [R(X(x), Y(y), S(w), S(24), { fill: dark ? INK : CHIP, round: 0.5 }), tx(t, x + w / 2, y + 17, 13, { anchor: 'middle', w: S(w), bold: true, font: 'Consolas', color: dark ? KEY : INK })];
+  const box = (x, y, w, h, o = {}) => R(X(x), Y(y), S(w), S(h), { fill: o.fill || 'FFFFFF', line: INK, lw: 1.5, dash: o.dash, round: 0.09 });
+  const num = (cx, cy, n, o = {}) => C(X(cx) - S(14), Y(cy) - S(14), S(28), { text: String(n), fill: o.fill || INK, color: o.color || 'FFFFFF', size: 15 * K });
+  // 四個區塊（進入此頁即出現）
+  for (const [x, w, t] of [[10, 220, '政府網站'], [260, 300, '個人電腦'], [590, 250, '雲端（GitHub）'], [870, 240, '報表']]) {
+    R(X(x), Y(20), S(w), S(490), { fill: ZONE, round: 0.06 }); tx(t, x + w / 2, 52, 15, { anchor: 'middle', bold: true, w: S(w) });
+  }
+  const c1 = [box(290, 75, 240, 110), num(316, 105, 1), tx('自動啟動', 340, 111, 18, { bold: true }), tx('每週一 08:00 工作排程器', 340, 135, 14, { color: MUTE }), ...chip(340, 148, 142, 'run_pipeline.ps1'),
+    box(30, 205, 180, 120), tx('工程會網站', 120, 252, 18, { anchor: 'middle', bold: true, w: S(180) }), tx('每月發布 6 種材料', 120, 280, 14, { anchor: 'middle', color: MUTE, w: S(180) }), tx('價格 PDF', 120, 301, 14, { anchor: 'middle', color: MUTE, w: S(180) }),
+    L(X(410), Y(185), X(410), Y(211), { arrow: 1 }), L(X(210), Y(265), X(286), Y(265), { arrow: 1 }), tx('下載', 248, 255, 14, { anchor: 'middle', bold: true, w: S(60) }),
+    box(290, 215, 240, 110), num(316, 245, 2), tx('下載新的 PDF', 340, 251, 18, { bold: true }), tx('已下載過的自動略過', 340, 275, 14, { color: MUTE }), ...chip(340, 288, 111, 'fetch_pdf.py')];
+  const c2 = [L(X(410), Y(325), X(410), Y(351), { arrow: 1 }),
+    box(290, 355, 240, 110), num(316, 385, 3), tx('整理成一張價格表', 340, 391, 18, { bold: true }), tx('讀出 PDF 裡的數字', 340, 415, 14, { color: MUTE }), ...chip(340, 428, 158, 'consolidate_pdf.py')];
+  for (const [w, col] of [[5.8, INK], [2.9, KEY]]) {
+    c2.push(L(X(530), Y(410), X(575), Y(410), { w, color: col }), L(X(575), Y(410), X(575), Y(265), { w, color: col }), L(X(575), Y(265), X(596), Y(265), { w, color: col }));
+  }
+  {
+    const n = nm('tri');
+    cur.addShape(pres.ShapeType.triangle, { x: P(X(600) - S(12)), y: P(Y(265) - S(8)), w: P(S(24)), h: P(S(16)), rotate: 90, fill: { color: KEY }, line: { color: INK, width: 1.5 }, objectName: n });
+    // 三角形旋轉後的外框以中心為準：調整位置讓箭頭尖端落在 (608,265)
+    c2.push(n);
+  }
+  c2.push(R(X(549), Y(296), S(52), S(82), { fill: KEY, line: INK, lw: 1.5, round: 0.22 }), tx('自動', 575, 332, 17, { anchor: 'middle', bold: true, w: S(52) }), tx('上傳', 575, 358, 17, { anchor: 'middle', bold: true, w: S(52) }));
+  c2.push(box(610, 205, 210, 120), num(636, 231, 4), tx('存放價格表', 715, 257, 18, { anchor: 'middle', bold: true, w: S(210) }), tx('＋每次執行紀錄', 715, 281, 14, { anchor: 'middle', color: MUTE, w: S(210) }), ...chip(626, 293, 178, 'run_pipeline.ps1 推送'));
+  const c3 = [L(X(820), Y(265), X(886), Y(265), { arrow: 1 }), tx('定時讀取', 853, 255, 14, { anchor: 'middle', bold: true, w: S(70) }),
+    box(890, 205, 200, 120, { fill: KEY }), num(916, 231, 5, { fill: INK, color: KEY }), tx('Power BI', 990, 257, 18, { anchor: 'middle', bold: true, w: S(200) }), tx('讀取價格表、更新報表', 990, 281, 14, { anchor: 'middle', w: S(200) }), ...chip(911, 293, 158, 'pcc-materials.pbip', 1)];
+  const c4 = [L(X(715), Y(325), X(715), Y(371), { arrow: 1, dash: 'dash' }), box(610, 375, 210, 110, { dash: 'dash' }),
+    tx('失敗時寄信通知', 715, 405, 18, { anchor: 'middle', bold: true, w: S(210) }), tx('或超過 8 天沒執行', 715, 429, 14, { anchor: 'middle', color: MUTE, w: S(210) }), ...chip(628, 443, 174, 'check_run_history.py')];
+  const c5 = [pill('全程自動・無需人工', 1440, 60, { fill: KEY, line: INK, lw: 2, size: 32, h: 64 }).name];
+  s.clicks.push(c1, c2, c3, c4, c5);
+}
+notes(s);
+
+// ========== 3. 資料來源 ==========
+s = newSlide('s3', 'TITLE_ONLY'); header(null, '資料來源：工程會');
+ph(80, 200, 640, 400, '待補畫面', '工程會「大宗資材價格」下載頁');
+{
+  const c = []; let x = 80, y = 640;
+  for (const t of ['鋼筋', '鋼板', 'H 型鋼', '預拌混凝土', '瀝青混凝土', '砂石']) {
+    const w = t.replace(/ /g, '').length * 30 + 52; if (x + w > 740) { x = 80; y += 74; }
+    c.push(pill(t, x, y, { w }).name); x += w + 16;
+  }
+  s.clicks.push(c);
+  const pw = 1020, phh = Math.round(pw * 1010 / 1394);
+  s.clicks.push([R(820, 190, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }), I('pdf.png', 820, 190, pw, phh), pill('真實 PDF・民國 115 年 10 月', 1460, 150, { fill: INK, color: 'FFFFFF', size: 24, h: 44, w: 380 }).name]);
+  s.clicks.push([R(820 + pw * 0.506, 190 + phh * 0.12, pw * 0.474, phh * 0.74, { fill: KEY, tr: 80, line: KEY, lw: 3.5, round: 0.02 })]);
+}
+notes(s);
+
+// ========== 4. 步驟 1 自動啟動 ==========
+s = newSlide('s4', 'TITLE_NUM'); header(1, '自動啟動');
+T('每週一 08:00', 1560, 80, 280, 40, { size: 26, bold: true, color: MUTE, align: 'right' });
+{
+  const k = card('code', 80, 190, 1120, '程式碼：自動啟動的主流程', 'run_pipeline.ps1', [
+    { file: 'c4a.png', w: 1258, h: 262, lh: 20, bands: [{ row: 0, span: 1, label: 'A' }, { row: 6, span: 7, label: 'B' }] },
+    { file: 'c4b.png', w: 1258, h: 82, lh: 20, bands: [{ row: 0, span: 4, label: 'C' }] }]);
+  ph(1260, 190, 580, 300, '待補畫面', 'Windows 工作排程器');
+  s.clicks.push([...k.bands.A, ...point(1260, 530, 580, 'A', '先下載新的價格表')]);
+  s.clicks.push([...k.bands.B, ...point(1260, 610, 580, 'B', '依下載結果決定下一步', '有新資料才整理；沒有或失敗就記下來')]);
+  s.clicks.push([...k.bands.C, ...point(1260, 724, 580, 'C', '資料和紀錄上傳到雲端')]);
+}
+notes(s);
+
+// ========== 5. 步驟 2 下載 ==========
+s = newSlide('s5', 'TITLE_NUM'); header(2, '下載新的價格表');
+{
+  const k = card('code', 80, 160, 900, '程式碼：下載價格表', 'fetch_pdf.py', [
+    { file: 'c3.png', w: 840, h: 542, lh: 20, bands: [{ row: 2, span: 3, label: 'D' }, { row: 7, span: 4, label: 'E' }, { row: 20, span: 1, label: 'F' }, { row: 24, span: 1, label: 'G' }] }]);
+  const pts = [['D', '下載過的直接略過', '不會重複下載'], ['E', '一份失敗，繼續下一份', '不會整批中斷'], ['F', '每份間隔 0.15 秒', '不造成政府網站負擔'], ['G', '回報新增、已存在、失敗各幾份']];
+  let y = 170;
+  for (const [m, t, sm] of pts) { s.clicks.push([...k.bands[m], ...point(1060, y, 780, m, t, sm)]); y += sm ? 98 : 64; }
+  const a = arrowPill(1250, 530);
+  const r = card('run', 1060, 586, 780, '執行結果', '排程實際執行的紀錄', [
+    { file: 'r0.png', w: 600, h: 208, lh: 16, bands: [{ row: 5, span: 1, label: 'G', key: 'G2' }, { row: 6, span: 2, label: 'B', col: 1 }, { row: 8, span: 5, label: 'C' }] }], [6, 54, 6, 14]);
+  s.clicks.push([a, ...r.names, ...r.bands.G2]);
+  s.clicks.push([...r.bands.B, ...r.bands.C]);
+}
+notes(s);
+
+// ========== 6. 步驟 3 整理（PDF） ==========
+s = newSlide('s6', 'TITLE_NUM'); header(3, '整理成一張價格表');
+{
+  const pw = 1050, phh = Math.round(pw * 1010 / 1394);
+  R(80, 180, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }); I('pdf.png', 80, 180, pw, phh);
+  const rows = [];
+  for (let i = 0; i < 6; i++) rows.push(R(80 + pw * 0.025, 180 + phh * (0.228 + 0.105 * i), pw * 0.95, phh * 0.104, { fill: KEY, tr: 80, line: KEY, lw: 3, round: 0.04 }));
+  s.clicks.push([...rows, T([{ text: '規格 ', options: { fontSize: 20, color: MUTE } }, { text: '6 種' }], 1200, 240, 640, 110, { size: 80, bold: true })]);
+  s.clicks.push([T([{ text: '× ' }, { text: '地區 ', options: { fontSize: 20, color: MUTE } }, { text: '3 區' }], 1200, 350, 640, 110, { size: 80, bold: true }),
+    pill('= 18 筆', 1200, 480, { fill: KEY, line: INK, lw: 3, size: 110, h: 150, w: 480 }).name]);
+  s.clicks.push([T([{ text: '925 份 PDF', options: { breakLine: true } }, { text: '全部整理成 ' }, { text: '1 張總表', options: { highlight: 'FFD84A' } }], 1200, 700, 640, 130, { size: 38, bold: true, lsm: 1.2 })]);
+}
+notes(s);
+
+// ========== 7. 步驟 3 整理（程式碼與執行畫面） ==========
+s = newSlide('s7', 'TITLE_NUM'); header(3, '整理：程式碼與執行畫面');
+{
+  const k = card('code', 80, 160, 900, '程式碼：印出整理結果', 'consolidate_pdf.py', [
+    { file: 'c1.png', w: 1120, h: 442, lh: 20, bands: [{ row: 1, span: 3, label: '1' }, { row: 7, span: 1, label: '2' }, { row: 18, span: 1, label: '3' }] }]);
+  const ay = 160 + k.h + 12; arrowPill(330, ay);
+  const r = card('run', 80, ay + 56, 900, '執行結果', '實際執行後的視窗', [
+    { file: 'r1.png', w: 1020, h: 256, lh: 16, bands: [{ row: 1, span: 3, label: '1' }, { row: 6, span: 6, label: '2' }, { row: 15, span: 1, label: '3' }] }], [8, 54, 8, 14]);
+  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...stat(1060, 190, 780, 230, '成功讀取', '921', '/ 925 份', '錯誤 0 份')]);
+  s.clicks.push([...stat(1060, 450, 780, 190, '整理出價格', '15,316', '筆', null, true), ...stat(1060, 670, 780, 230, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
+  s.clicks.push([...k.bands['2'], ...r.bands['2']]);
+  s.clicks.push([...k.bands['3'], ...r.bands['3']]);
+}
+notes(s);
+
+// ========== 8. 步驟 4 上傳與檢查 ==========
+s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
+{
+  ph(1060, 170, 780, 220, '待補畫面', 'GitHub 上的更新紀錄');
+  const k = card('code', 80, 160, 900, '程式碼：兩項自動檢查', 'check_run_history.py', [
+    { file: 'c2.png', w: 888, h: 482, lh: 20, bands: [{ row: 3, span: 1, label: '1' }, { row: 19, span: 1, label: '2' }] }]);
+  const ay = 160 + k.h + 12; const a = arrowPill(330, ay);
+  const r = card('run', 80, ay + 56, 900, '執行結果', '實際執行後的視窗', [
+    { file: 'r2.png', w: 888, h: 80, lh: 16, bands: [{ row: 1, span: 2, label: '1' }, { row: 3, span: 2, label: '2' }] }], [6, 54, 6, 14]);
+  const all = [...k.names, a, ...r.names]; const bandSet = new Set([...Object.values(k.bands).flat(), ...Object.values(r.bands).flat()]);
+  s.clicks.push(all.filter(n => !bandSet.has(n)));
+  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...point(1060, 430, 780, '1', '每次上傳後：更新成功了嗎？', '成功顯示「本次自動更新正常」')]);
+  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...point(1060, 550, 780, '2', '每週二晚上：多久沒更新？', '超過 8 天就寄信提醒')]);
+  s.clicks.push(ph(1060, 700, 780, 220, '待補畫面', '出問題時收到的通知信'));
+}
+notes(s);
+
+// ========== 9. 步驟 5 Power BI ==========
+s = newSlide('s9', 'TITLE_NUM'); header(5, 'Power BI 報表', { yellow: 1 });
+ph(80, 190, 1180, 700, '待補畫面', 'Power BI 大宗資材價格報表');
+stat(1320, 240, 520, 200, '每天自動讀取', '12:00', '', null, true);
+s.clicks.push([T([{ text: '打開報表，看到的', options: { breakLine: true } }, { text: '就是 ' }, { text: '最新價格', options: { highlight: 'FFD84A' } }], 1320, 520, 520, 140, { size: 40, bold: true, lsm: 1.2 })]);
+notes(s);
+
+// ========== 10. 成果 ==========
+s = newSlide('s10', 'TITLE_ONLY'); header(null, '成果');
+stat(80, 200, 560, 230, '', '925', '', '份價格表');
+stat(680, 200, 560, 230, '', '15,316', '', '筆價格', true);
+stat(1280, 200, 560, 230, '', '147', '', '個月（民國 103.01～115.10）');
+{
+  const c = []; let x = 80;
+  for (const t of ['每週一自動更新', '出問題自動寄信', '報表每天自動刷新']) {
+    c.push(C(x, 500, 48, { text: '✓', fill: KEY, color: INK, size: 28, line: INK, lw: 2 }), T(t, x + 64, 502, 480, 48, { size: 32, bold: true })); x += 560;
+  }
+  s.clicks.push(c);
+  s.clicks.push([pill('從下載到報表，全程自動', 80, 640, { fill: KEY, line: INK, lw: 3, size: 76, h: 150, w: 1760 }).name]);
+}
+notes(s);
+
+// ---------- 寫檔、套主題、加點擊動畫 ----------
+(async () => {
+  await pres.writeFile({ fileName: OUT });
+  await applyTheme(OUT, THEME);
+  const zip = await JSZip.loadAsync(fs.readFileSync(OUT));
+  for (let i = 0; i < slides.length; i++) {
+    const f = `ppt/slides/slide${i + 1}.xml`;
+    let xml = await zip.file(f).async('string');
+    const idOf = {}, isSp = {};
+    for (const m of xml.matchAll(/<p:(sp|pic|cxnSp)>\s*<p:nv\w+>\s*<p:cNvPr id="(\d+)" name="([^"]+)"/g)) { idOf[m[3]] = m[2]; isSp[m[3]] = m[1] === 'sp'; }
+    let id = 3; const nid = () => id++;
+    const bld = new Set();
+    const groups = slides[i].clicks.map(names => {
+      const eff = names.map((n, j) => {
+        const sp = idOf[n]; if (!sp) throw new Error(`slide ${i + 1}: 找不到 ${n}`);
+        if (isSp[n]) bld.add(sp);
+        return `<p:par><p:cTn id="${nid()}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold"${isSp[n] ? ' grpId="0"' : ''} nodeType="${j === 0 ? 'clickEffect' : 'withEffect'}"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>` +
+          `<p:set><p:cBhvr><p:cTn id="${nid()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="${sp}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>` +
+          `<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="${nid()}" dur="500"/><p:tgtEl><p:spTgt spid="${sp}"/></p:tgtEl></p:cBhvr></p:animEffect></p:childTnLst></p:cTn></p:par>`;
+      }).join('');
+      return `<p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>${eff}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>`;
+    }).join('');
+    if (!groups) continue;
+    const timing = `<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>${groups}</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst>` +
+      (bld.size ? `<p:bldLst>${[...bld].map(b => `<p:bldP spid="${b}" grpId="0"/>`).join('')}</p:bldLst>` : '') + `</p:timing>`;
+    xml = xml.replace('</p:sld>', timing + '</p:sld>');
+    zip.file(f, xml);
+  }
+  const z2 = new JSZip();   // 只放檔案、不放資料夾項目（雲端開啟較穩）
+  for (const [n, f] of Object.entries(zip.files)) if (!f.dir) z2.file(n, await f.async('uint8array'), { createFolders: false });
+  fs.writeFileSync(OUT, await z2.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
+  console.log('ok', OUT, slides.map(s => s.clicks.length).join(','));
+})();
