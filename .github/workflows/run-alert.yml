@@ -4,6 +4,7 @@ name: 自動更新失敗警示
 # 本 workflow 只讀 repo 內的歷程檔、不連工程會（境外 IP 會被擋）：
 #   push 進來    → 最新一列結果不是 new_data / no_new_data 就失敗
 #   每週二晚上   → 超過 8 天沒有新的執行紀錄（排程沒跑或 push 失敗）就失敗
+#   每次都檢查   → 任一材料最新期別落後當月超過 3 個月（看似 no_new_data、其實已停更）就失敗
 # workflow 失敗時，GitHub 依帳號通知設定（Settings → Notifications → Actions）寄信。
 
 on:
@@ -32,6 +33,7 @@ jobs:
         with:
           sparse-checkout: |
             data/run_history.csv
+            data/history/material_price_history.csv
             scripts/check_run_history.py
           sparse-checkout-cone-mode: false
 
