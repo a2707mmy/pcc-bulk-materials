@@ -30,7 +30,7 @@ body.nosub #sub{display:none}
 
 /* 卡片（截圖外框） */
 .card{position:absolute;border:4px solid var(--code);border-radius:12px;overflow:hidden;background:var(--term);box-shadow:0 18px 40px rgba(16,20,24,.18)}
-.card.run{border-color:var(--key)}
+.card.run{border-color:var(--key);background:#0c0c0c}
 .card .bar{display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:24px;color:#fff;background:var(--code);font-weight:700}
 .card.run .bar{background:var(--key);color:var(--ink)}
 .card .bar span{opacity:.85;font-weight:400;font-size:21px}
@@ -39,8 +39,11 @@ body.nosub #sub{display:none}
 .shot{position:relative}
 .shot img{display:block;width:100%}
 .shot+.shot{margin-top:4px}
-.band{position:absolute;left:-8px;right:-46px;background:rgba(255,216,74,.13);border-left:6px solid var(--key);border-top:1.5px solid rgba(255,216,74,.55);border-bottom:1.5px solid rgba(255,216,74,.55);transform-origin:0 50%}
-.band b{position:absolute;right:4px;top:50%;margin-top:-17px;display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--key);color:var(--ink);font-size:21px;font-weight:900;border:2px solid var(--ink)}
+.band{position:absolute;left:-8px;right:-46px;background:rgba(255,216,74,.13);border-left:6px solid var(--key);transform-origin:0 50%}
+.band b{position:absolute;right:calc(4px + var(--col,0)*40px);top:50%;margin-top:-17px;display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--key);color:var(--ink);font-size:21px;font-weight:900;border:2px solid var(--ink)}
+.stack{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px}
+.stack>.card{position:relative;width:100%}
+.stack>.arrow{position:relative}
 .arrow{position:absolute;display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;background:var(--key);border:2.5px solid var(--ink);border-radius:30px;padding:4px 24px}
 
 /* 右欄重點 */
@@ -202,12 +205,12 @@ body.rec #hud,body.rec #prog{display:none}
   <div class="card" data-fx="up" data-in="L1+2.0" style="left:80px;top:190px;width:1120px">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="2"/></svg>程式碼：自動啟動的主流程<span>run_pipeline.ps1</span></div>
     <div class="body">
-      <div class="shot" data-h="337"><img src="img/c4a.png" alt="">
+      <div class="shot" data-h="262" data-lh="20"><img src="img/c4a.png" alt="">
         <i class="band" data-row="0" data-span="2" data-fx="band" data-in="L2+0.2"><b>A</b></i>
-        <i class="band" data-row="6" data-span="8" data-fx="band" data-in="L3+0.2"><b>B</b></i>
+        <i class="band" data-row="6" data-span="7" data-fx="band" data-in="L3+0.2"><b>B</b></i>
       </div>
-      <div class="shot" data-h="145"><img src="img/c4b.png" alt="">
-        <i class="band" data-row="0" data-span="5" data-fx="band" data-in="L4+0.2"><b>C</b></i>
+      <div class="shot" data-h="82" data-lh="20"><img src="img/c4b.png" alt="">
+        <i class="band" data-row="0" data-span="4" data-fx="band" data-in="L4+0.2"><b>C</b></i>
       </div>
     </div>
   </div>
@@ -225,10 +228,10 @@ body.rec #hud,body.rec #prog{display:none}
 <!-- ===== 5. 步驟 2 下載 ===== -->
 <section class="scene" id="s5">
   <div class="hd"><span class="no">2</span><h2>下載新的價格表</h2></div>
-  <div class="card" data-fx="up" data-in="L1+0.6" style="left:80px;top:180px;width:1080px">
+  <div class="card" data-fx="up" data-in="L1+0.6" style="left:80px;top:160px;width:900px">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="2"/></svg>程式碼：下載價格表<span>fetch_pdf.py</span></div>
     <div class="body">
-      <div class="shot" data-h="668"><img src="img/c3.png" alt="">
+      <div class="shot" data-h="542" data-lh="20"><img src="img/c3.png" alt="">
         <i class="band" data-row="2" data-span="3" data-fx="band" data-in="L2+0.2"><b>D</b></i>
         <i class="band" data-row="7" data-span="4" data-fx="band" data-in="L3+0.2"><b>E</b></i>
         <i class="band" data-row="20" data-span="1" data-fx="band" data-in="L4+0.2"><b>F</b></i>
@@ -236,14 +239,24 @@ body.rec #hud,body.rec #prog{display:none}
       </div>
     </div>
   </div>
-  <div class="col" style="left:1240px;top:200px;width:600px">
+  <div class="col" style="left:1060px;top:170px;width:780px;gap:16px">
     <div class="pt" data-fx="left" data-in="L2+0.2"><b class="mk">D</b><span>下載過的直接略過<small>不會重複下載</small></span></div>
     <div class="pt" data-fx="left" data-in="L3+0.2"><b class="mk">E</b><span>一份失敗，繼續下一份<small>不會整批中斷</small></span></div>
     <div class="pt" data-fx="left" data-in="L4+0.2"><b class="mk">F</b><span>每份間隔 0.15 秒<small>不造成政府網站負擔</small></span></div>
     <div class="pt" data-fx="left" data-in="L5+0.2"><b class="mk">G</b><span>回報新增、已存在、失敗各幾份</span></div>
   </div>
-  <div class="ph" data-fx="pop" data-in="L5+1.6" style="left:1240px;top:710px;width:600px;height:230px">
-    <b>待補畫面</b><span>下載時的執行視窗（Windows）</span>
+  <div class="stack" style="left:1060px;top:530px;width:780px">
+    <div class="arrow" data-fx="pop" data-in="L6+0.1"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
+    <div class="card run" data-fx="wipe" data-in="L6+0.5" data-dur="1">
+      <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>執行結果<span>排程實際執行的紀錄</span></div>
+      <div class="body" style="padding-top:6px;padding-bottom:6px">
+        <div class="shot" data-h="208" data-lh="16"><img src="img/r0.png" alt="">
+          <i class="band" data-row="5" data-span="1" data-fx="band" data-in="L6+1.6"><b>G</b></i>
+          <i class="band" data-row="6" data-span="2" data-fx="band" data-in="L7+0.2" data-col="1"><b>B</b></i>
+          <i class="band" data-row="8" data-span="5" data-fx="band" data-in="L7+2.4"><b>C</b></i>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -270,26 +283,28 @@ body.rec #hud,body.rec #prog{display:none}
 <!-- ===== 7. 步驟 3 整理（程式碼與執行畫面） ===== -->
 <section class="scene" id="s7">
   <div class="hd"><span class="no">3</span><h2>整理：程式碼與執行畫面</h2></div>
-  <div class="card" data-fx="up" data-in="L1+0.2" style="left:80px;top:160px;width:900px">
+  <div class="stack" style="left:80px;top:160px;width:900px">
+  <div class="card" data-fx="up" data-in="L1+0.2">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="2"/></svg>程式碼：印出整理結果<span>consolidate_pdf.py</span></div>
     <div class="body">
-      <div class="shot" data-h="548"><img src="img/c1.png" alt="">
+      <div class="shot" data-h="442" data-lh="20"><img src="img/c1.png" alt="">
         <i class="band" data-row="1" data-span="3" data-fx="band" data-in="L2+0.2"><b>1</b></i>
         <i class="band" data-row="7" data-span="1" data-fx="band" data-in="L4+0.2"><b>2</b></i>
         <i class="band" data-row="18" data-span="1" data-fx="band" data-in="L5+0.2"><b>3</b></i>
       </div>
     </div>
   </div>
-  <div class="arrow" data-fx="pop" data-in="L1+1.4" style="left:340px;top:540px"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
-  <div class="card run" data-fx="wipe" data-in="L1+1.8" data-dur="1.2" style="left:80px;top:602px;width:900px">
+  <div class="arrow" data-fx="pop" data-in="L1+1.4"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
+  <div class="card run" data-fx="wipe" data-in="L1+1.8" data-dur="1.2">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>執行結果<span>實際執行後的視窗</span></div>
     <div class="body" style="padding-top:8px;padding-bottom:8px">
-      <div class="shot" data-h="432"><img src="img/r1.png" alt="">
+      <div class="shot" data-h="256" data-lh="16"><img src="img/r1.png" alt="">
         <i class="band" data-row="1" data-span="3" data-fx="band" data-in="L2+0.2"><b>1</b></i>
         <i class="band" data-row="6" data-span="6" data-fx="band" data-in="L4+0.2"><b>2</b></i>
         <i class="band" data-row="15" data-span="1" data-fx="band" data-in="L5+0.2"><b>3</b></i>
       </div>
     </div>
+  </div>
   </div>
   <div class="stat" data-fx="left" data-in="L2+0.4" style="left:1060px;top:190px;width:780px">
     <div class="u">成功讀取</div><div class="n big"><span data-fx="count" data-in="L2+0.4" data-dur="1.6" data-to="921">921</span><span style="font-size:48px;color:var(--mute)"> / 925 份</span></div>
@@ -307,24 +322,26 @@ body.rec #hud,body.rec #prog{display:none}
 <!-- ===== 8. 步驟 4 上傳與檢查 ===== -->
 <section class="scene" id="s8">
   <div class="hd"><span class="no">4</span><h2>上傳雲端・自動檢查</h2></div>
-  <div class="card" data-fx="up" data-in="L2+0.2" style="left:80px;top:160px;width:900px">
+  <div class="stack" style="left:80px;top:160px;width:900px">
+  <div class="card" data-fx="up" data-in="L2+0.2">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="2"/></svg>程式碼：兩項自動檢查<span>check_run_history.py</span></div>
     <div class="body">
-      <div class="shot" data-h="601"><img src="img/c2.png" alt="">
+      <div class="shot" data-h="482" data-lh="20"><img src="img/c2.png" alt="">
         <i class="band" data-row="3" data-span="1" data-fx="band" data-in="L3+0.2"><b>1</b></i>
         <i class="band" data-row="19" data-span="1" data-fx="band" data-in="L4+0.2"><b>2</b></i>
       </div>
     </div>
   </div>
-  <div class="arrow" data-fx="pop" data-in="L2+1.2" style="left:340px;top:640px"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
-  <div class="card run" data-fx="wipe" data-in="L2+1.6" data-dur="1" style="left:80px;top:702px;width:900px">
+  <div class="arrow" data-fx="pop" data-in="L2+1.2"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
+  <div class="card run" data-fx="wipe" data-in="L2+1.6" data-dur="1">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>執行結果<span>實際執行後的視窗</span></div>
     <div class="body" style="padding-top:6px;padding-bottom:6px">
-      <div class="shot" data-h="168"><img src="img/r2.png" alt="">
+      <div class="shot" data-h="80" data-lh="16"><img src="img/r2.png" alt="">
         <i class="band" data-row="1" data-span="2" data-fx="band" data-in="L3+0.2"><b>1</b></i>
         <i class="band" data-row="3" data-span="2" data-fx="band" data-in="L4+0.2"><b>2</b></i>
       </div>
     </div>
+  </div>
   </div>
   <div class="ph" data-fx="pop" data-in="L1+0.4" style="left:1060px;top:170px;width:780px;height:220px">
     <b>待補畫面</b><span>GitHub 上的更新紀錄</span>
@@ -408,7 +425,9 @@ body.rec #hud,body.rec #prog{display:none}
        "已經下載過的，直接略過，不會重複下載。",
        "萬一某一份下載失敗，就記下來，繼續下一份，不會整批中斷。",
        "每下載一份，先停 0.15 秒，避免造成政府網站的負擔。",
-       "最後回報：新增幾份、已經有幾份、失敗幾份。"],
+       "最後回報：新增幾份、已經有幾份、失敗幾份。",
+       "這是排程實際執行的紀錄：925 份都已經下載過，所以新增 0 份，失敗 0 份。",
+       "因為沒有新資料，流程記下「沒有新資料」，再把這次的紀錄上傳到雲端。"],
  "s6":["第三步，整理。程式打開每一份 PDF，把表格裡的價格讀出來。",
        "像這份鋼筋價格表，一共有六種規格，",
        "每種規格有北、中、南三區的價格，所以讀出 18 筆。",
@@ -455,10 +474,11 @@ const parseT=(s,sc)=>{ if(!s) return 0; const m=/^([LE])(\d+)([+-][\d.]+)?$/.exe
   if(!m) return parseFloat(s); const l=sc.lines[+m[2]-1]; return (m[1]=='L'?l.start:l.end)+(m[3]?parseFloat(m[3]):0); };
 for(const sc of scenes){
   sc.items=[...sc.el.querySelectorAll('[data-fx]')].map(el=>({el,fx:el.dataset.fx,tin:parseT(el.dataset.in,sc),dur:parseFloat(el.dataset.dur||(el.dataset.fx=='count'?1.5:.6)),to:+el.dataset.to||0}));
-  // 色帶位置（終端機截圖：第 r 行從 12+24r 像素開始）
+  // 色帶位置（Windows 截圖：VS Code 行高 20px、PowerShell 行高 16px）
   for(const b of sc.el.querySelectorAll('.band')){
-    const h=+b.closest('.shot').dataset.h, r=+b.dataset.row, s=+b.dataset.span;
-    b.style.top=`calc(${(12+24*r)/h*100}% - 3px)`; b.style.height=`calc(${24*s/h*100}% + 6px)`;
+    const sh=b.closest('.shot'), h=+sh.dataset.h, lh=+sh.dataset.lh, r=+b.dataset.row, s=+b.dataset.span;
+    if(b.dataset.col) b.style.setProperty('--col',b.dataset.col);
+    b.style.top=`calc(${lh*r/h*100}% + 1px)`; b.style.height=`calc(${lh*s/h*100}% - 1px)`;
   }
 }
 const clamp=x=>x<0?0:x>1?1:x, ease=x=>1-Math.pow(1-x,3), back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
