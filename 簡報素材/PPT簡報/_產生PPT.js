@@ -162,7 +162,7 @@ function notes(s, map) {
 
 // ========== 1. 開場 ==========
 let s = newSlide('s1', 'COVER');
-T('工程會 tec0404 大宗資材價格', 160, 240, 1400, 60, { size: 44, bold: true, color: MUTE });
+T('工程會 大宗資材價格', 160, 240, 1400, 60, { size: 44, bold: true, color: MUTE });
 cur.addText([{ text: '從下載到 Power BI', options: { breakLine: true } }, { text: '每週 ' }, { text: '自動更新', options: { highlight: 'FFD84A' } }],
   { x: P(160), y: P(310), w: P(1500), h: P(300), fontSize: PT(118), bold: true, color: INK, margin: 0, isTextBox: true, valign: 'top', lineSpacingMultiple: 1.0, objectName: 'cover_title' });
 {
