@@ -144,9 +144,20 @@ function newSlide(id, master) {
   cur = pres.addSlide({ masterName: master });
   const s = { id, clicks: [], slide: cur }; slides.push(s); return s;
 }
-function notes(s) {
+// map：第 n 次原始點擊要併入第幾次點擊（0 = 進入此頁就出現）；不給 map 則一句一擊
+function notes(s, map) {
   const ls = SCRIPT[s.id];
-  s.slide.addNotes(ls.map((t, i) => `${i === 0 ? '【進入此頁】' : `【點擊 ${i}】`}${t}`).join('\n'));
+  map = map || s.clicks.map((_, i) => i + 1);
+  const merged = [];
+  s.clicks.forEach((names, i) => { const c = map[i]; if (c > 0) (merged[c - 1] = merged[c - 1] || []).push(...names); });
+  s.clicks = merged;
+  const tag = [0, ...map], out = [];
+  ls.forEach((t, i) => {
+    const c = tag[i];
+    if (i > 0 && c === tag[i - 1]) out[out.length - 1] += t;
+    else out.push(`${c === 0 ? '【進入此頁】' : `【點擊 ${c}】`}${t}`);
+  });
+  s.slide.addNotes(out.join('\n'));
 }
 
 // ========== 1. 開場 ==========
@@ -162,7 +173,7 @@ cur.addText([{ text: '從下載到 Power BI', options: { breakLine: true } }, { 
   }
   s.clicks.push(c);
 }
-notes(s);
+notes(s, [0]);
 
 // ========== 2. 整個流程（原生圖形重畫架構圖） ==========
 s = newSlide('s2', 'TITLE_ONLY'); header(null, '整個流程');
@@ -205,7 +216,7 @@ s = newSlide('s2', 'TITLE_ONLY'); header(null, '整個流程');
   const c5 = [pill('全程自動・無需人工', 1440, 60, { fill: KEY, line: INK, lw: 2, size: 32, h: 64 }).name];
   s.clicks.push(c1, c2, c3, c4, c5);
 }
-notes(s);
+notes(s, [1, 1, 2, 2, 3]);
 
 // ========== 3. 資料來源 ==========
 s = newSlide('s3', 'TITLE_ONLY'); header(null, '資料來源：工程會');
@@ -221,7 +232,7 @@ s = newSlide('s3', 'TITLE_ONLY'); header(null, '資料來源：工程會');
   s.clicks.push([R(PX, PY, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }), I('pdf.png', PX, PY, pw, phh), pill('真實 PDF・民國 115 年 10 月', PX + pw - 380, PY - 60, { fill: INK, color: 'FFFFFF', size: 24, h: 44, w: 380 }).name]);
   s.clicks.push([R(PX + pw * 0.506, PY + phh * 0.12, pw * 0.474, phh * 0.74, { fill: KEY, tr: 80, line: KEY, lw: 3.5, round: 0.02 })]);
 }
-notes(s);
+notes(s, [1, 2, 2]);
 
 // ========== 4. 步驟 1 自動啟動 ==========
 s = newSlide('s4', 'TITLE_NUM'); header(1, '自動啟動');
@@ -297,7 +308,7 @@ s = newSlide('s5', 'TITLE_NUM'); header(2, '下載新的價格表');
   s.clicks.push([a, ...r.names, ...r.bands.G2]);
   s.clicks.push([...r.bands.B, ...r.bands.C]);
 }
-notes(s);
+notes(s, [1, 1, 2, 2, 3, 4]);
 
 // ========== 6. 步驟 3 整理（PDF → 總表） ==========
 s = newSlide('s6', 'TITLE_NUM'); header(3, '整理成一張價格表');
@@ -329,7 +340,7 @@ s = newSlide('s6', 'TITLE_NUM'); header(3, '整理成一張價格表');
     T('整理後：總表中這個月的鋼筋', TX, TY + HH + RH * 18 + 10, TW, 36, { size: 22, color: MUTE, align: 'right' })]);
   s.clicks.push([T([{ text: '每個月 × 6 種材料，全部整理進 ' }, { text: '1 張總表', options: { highlight: 'FFD84A' } }], 80, PY + phh + 40, 960, 60, { size: 38, bold: true })]);
 }
-notes(s);
+notes(s, [1, 2, 2]);
 
 // ========== 7. 步驟 3 整理（程式碼與執行畫面） ==========
 s = newSlide('s7', 'TITLE_NUM'); header(3, '整理：程式碼與執行畫面');
@@ -364,7 +375,7 @@ s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
     shadow: { type: 'outer', color: '101418', opacity: 0.35, blur: 18, offset: 6, angle: 90 }, objectName: mn });
   s.clicks.push([mn, I('mail.png', 1160, my, mw, mh)]);
 }
-notes(s);
+notes(s, [1, 1, 2, 3]);
 
 // ========== 9. 步驟 5 Power BI ==========
 s = newSlide('s9', 'TITLE_NUM'); header(5, 'Power BI 報表', { yellow: 1 });
@@ -431,5 +442,5 @@ notes(s);
   const z2 = new JSZip();   // 只放檔案、不放資料夾項目（雲端開啟較穩）
   for (const [n, f] of Object.entries(zip.files)) if (!f.dir) z2.file(n, await f.async('uint8array'), { createFolders: false });
   fs.writeFileSync(OUT, await z2.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
-  console.log('ok', OUT, slides.map(s => s.clicks.length).join(','));
+  console.log('ok', OUT, slides.map(s => s.clicks.length).join(','), '合計', slides.reduce((a, s) => a + s.clicks.length, 0));
 })();
