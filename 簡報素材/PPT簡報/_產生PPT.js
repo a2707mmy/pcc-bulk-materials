@@ -350,9 +350,11 @@ notes(s);
 
 // ========== 9. 步驟 5 Power BI ==========
 s = newSlide('s9', 'TITLE_NUM'); header(5, 'Power BI 報表', { yellow: 1 });
-ph(80, 190, 1180, 700, '待補畫面', 'Power BI 大宗資材價格報表');
-stat(1320, 240, 520, 200, '每天自動讀取', '12:00', '', null, true);
-s.clicks.push([T([{ text: '打開報表，看到的', options: { breakLine: true } }, { text: '就是 ' }, { text: '最新價格', options: { highlight: 'FFD84A' } }], 1320, 520, 520, 140, { size: 40, bold: true, lsm: 1.2 })]);
+const bw = 1260, bk = bw / 1316, bh = Math.round(748 * bk);
+R(80, 190, bw, bh, { line: 'C9CFD5', lw: 1, round: 0 }); I('powerbi.png', 80, 190, bw, bh);
+const hl = R(80 + 1004 * bk, 190 + 33 * bk, 142 * bk, 30 * bk, { line: KEY, lw: 4, fill: KEY, tr: 70, round: 0.2 });
+stat(1390, 240, 450, 200, '每天自動讀取', '12:00', '', null, true);
+s.clicks.push([hl, T([{ text: '打開報表，看到的', options: { breakLine: true } }, { text: '就是 ' }, { text: '最新價格', options: { highlight: 'FFD84A' } }], 1390, 520, 450, 140, { size: 40, bold: true, lsm: 1.2 })]);
 notes(s);
 
 // ========== 10. 成果 ==========
