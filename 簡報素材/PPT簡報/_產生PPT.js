@@ -285,7 +285,8 @@ notes(s);
 // ========== 8. 步驟 4 上傳與檢查 ==========
 s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
 {
-  ph(1060, 170, 780, 220, '待補畫面', 'GitHub 上的更新紀錄');
+  const gh = Math.round(780 * 402 / 820);   // GitHub：執行紀錄的提交清單（已遮個資）
+  R(1060, 170, 780, gh, { line: '3D444D', lw: 1, round: 0 }); I('gh_commits.png', 1060, 170, 780, gh);
   const k = card('code', 80, 160, 900, '程式碼：兩項自動檢查', 'check_run_history.py', [
     { file: 'c2.png', w: 888, h: 482, lh: 20, bands: [{ row: 3, span: 1, label: '1' }, { row: 19, span: 1, label: '2' }] }]);
   const ay = 160 + k.h + 12; const a = arrowPill(330, ay);
@@ -293,9 +294,13 @@ s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
     { file: 'r2.png', w: 888, h: 80, lh: 16, bands: [{ row: 1, span: 2, label: '1' }, { row: 3, span: 2, label: '2' }] }], [6, 54, 6, 14]);
   const all = [...k.names, a, ...r.names]; const bandSet = new Set([...Object.values(k.bands).flat(), ...Object.values(r.bands).flat()]);
   s.clicks.push(all.filter(n => !bandSet.has(n)));
-  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...point(1060, 430, 780, '1', '每次上傳後：更新成功了嗎？', '成功顯示「本次自動更新正常」')]);
-  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...point(1060, 550, 780, '2', '每週二晚上：多久沒更新？', '超過 8 天就寄信提醒')]);
-  s.clicks.push(ph(1060, 700, 780, 220, '待補畫面', '出問題時收到的通知信'));
+  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...point(1060, 580, 780, '1', '每次上傳後：更新成功了嗎？', '成功顯示「本次自動更新正常」')]);
+  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...point(1060, 700, 780, '2', '每週二晚上：多久沒更新？', '超過 8 天就寄信提醒')]);
+  const mw = 900, mh = Math.round(mw * 662 / 1550);   // 通知信（已遮個資）：最後一句時蓋在左側畫面上
+  const mn = nm('mailbg');
+  cur.addShape(pres.ShapeType.rect, { x: P(110), y: P(400), w: P(mw), h: P(mh), fill: { color: 'FFFFFF' }, line: { color: '8A949E', width: 1 },
+    shadow: { type: 'outer', color: '101418', opacity: 0.35, blur: 18, offset: 6, angle: 90 }, objectName: mn });
+  s.clicks.push([mn, I('mail.png', 110, 400, mw, mh)]);
 }
 notes(s);
 
