@@ -350,40 +350,39 @@ s = newSlide('s7', 'TITLE_NUM'); header(3, '整理：程式碼與執行畫面');
   const ay = 160 + k.h + 12; arrowPill(380, ay);
   const r = card('run', 80, ay + 56, 1000, '執行結果', '實際執行後的視窗', [
     { file: 'r1b.png', w: 1020, h: 160, lh: 16, bands: [{ row: 0, span: 1, label: '1' }, { row: 4, span: 6, label: '2' }] }], [8, 54, 8, 14]);
-  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...stat(1140, 180, 700, 220, '整理出價格', '15,316', '筆', null, true), ...stat(1140, 430, 700, 260, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
-  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...stat(1140, 720, 700, 220, '材料種類', '6', '種，各自列出筆數')]);
+  s.clicks.push([...stat(1140, 180, 700, 220, '整理出價格', '15,316', '筆', null, true), ...stat(1140, 430, 700, 260, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
+  s.clicks.push([...stat(1140, 720, 700, 220, '材料種類', '6', '種，各自列出筆數')]);
 }
-notes(s);
+notes(s, [1, 1]);
 
 // ========== 8. 步驟 4 上傳與檢查 ==========
 s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
 {
   const gh = Math.round(700 * 402 / 820);   // GitHub：執行紀錄的提交清單（已遮個資）
-  R(1140, 170, 700, gh, { line: '3D444D', lw: 1, round: 0 }); I('gh_commits.png', 1140, 170, 700, gh);
+  const ghn = [R(1140, 170, 700, gh, { line: '3D444D', lw: 1, round: 0 }), I('gh_commits.png', 1140, 170, 700, gh)];
   const k = card('code', 80, 160, 1000, '程式碼：兩項自動檢查', 'check_run_history.py', [
     { file: 'c2.png', w: 888, h: 482, lh: 20, bands: [{ row: 3, span: 1, label: '1' }, { row: 19, span: 1, label: '2' }] }]);
   const ay = 160 + k.h + 12; const a = arrowPill(380, ay);
   const r = card('run', 80, ay + 56, 1000, '執行結果', '實際執行後的視窗', [
     { file: 'r2.png', w: 888, h: 80, lh: 16, bands: [{ row: 1, span: 2, label: '1' }, { row: 3, span: 2, label: '2' }] }], [6, 54, 6, 14]);
   const all = [...k.names, a, ...r.names]; const bandSet = new Set([...Object.values(k.bands).flat(), ...Object.values(r.bands).flat()]);
-  s.clicks.push(all.filter(n => !bandSet.has(n)));
-  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...point(1140, 545, 700, '1', '每次上傳後：更新成功了嗎？', '成功顯示「本次自動更新正常」')]);
-  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...point(1140, 650, 700, '2', '每週二晚上：多久沒更新？', '超過 8 天就寄信提醒')]);
+  s.clicks.push(ghn);   // 左邊（程式碼、執行結果與色帶）進入此頁就出現；右邊點一下後出現
+  s.clicks.push([...point(1140, 545, 700, '1', '每次上傳後：更新成功了嗎？', '成功顯示「本次自動更新正常」')]);
+  s.clicks.push([...point(1140, 650, 700, '2', '每週二晚上：多久沒更新？', '超過 8 天就寄信提醒')]);
   const mw = 660, mh = Math.round(mw * 662 / 1550), my = 765;   // 通知信（已遮個資）：最後一句出現在右下
   const mn = nm('mailbg');
   cur.addShape(pres.ShapeType.rect, { x: P(1160), y: P(my), w: P(mw), h: P(mh), fill: { color: 'FFFFFF' }, line: { color: '8A949E', width: 1 },
     shadow: { type: 'outer', color: '101418', opacity: 0.35, blur: 18, offset: 6, angle: 90 }, objectName: mn });
   s.clicks.push([mn, I('mail.png', 1160, my, mw, mh)]);
 }
-notes(s, [1, 1, 2, 3]);
+notes(s, [1, 1, 1, 1]);
 
 // ========== 9. 步驟 5 Power BI ==========
 s = newSlide('s9', 'TITLE_NUM'); header(5, 'Power BI 報表', { yellow: 1 });
 const bw = 1260, bk = bw / 1320, bh = Math.round(758 * bk);
 R(80, 190, bw, bh, { line: 'C9CFD5', lw: 1, round: 0 }); I('powerbi.png', 80, 190, bw, bh);
 const hl = R(80 + 1006 * bk, 190 + 30 * bk, 136 * bk, 28 * bk, { line: KEY, lw: 4, fill: KEY, tr: 70, round: 0.2 });
-stat(1390, 240, 450, 200, '每天自動讀取', '12:00', '', null, true);
-s.clicks.push([hl, T([{ text: '打開報表，看到的', options: { breakLine: true } }, { text: '就是 ' }, { text: '最新價格', options: { highlight: 'FFD84A' } }], 1390, 520, 450, 140, { size: 40, bold: true, lsm: 1.2 })]);
+s.clicks.push([...stat(1390, 240, 450, 200, '每天自動讀取', '12:00', '', null, true), T([{ text: '打開報表，看到的', options: { breakLine: true } }, { text: '就是 ' }, { text: '最新價格', options: { highlight: 'FFD84A' } }], 1390, 520, 450, 140, { size: 40, bold: true, lsm: 1.2 })]);
 notes(s);
 
 // ========== 10. 成果與效益 ==========
