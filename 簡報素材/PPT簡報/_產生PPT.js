@@ -263,7 +263,7 @@ s = newSlide('s6', 'TITLE_NUM'); header(3, '整理成一張價格表');
   s.clicks.push([...rows, T([{ text: '規格 ', options: { fontSize: 20, color: MUTE } }, { text: '6 種' }], 1200, 240, 640, 110, { size: 80, bold: true })]);
   s.clicks.push([T([{ text: '× ' }, { text: '地區 ', options: { fontSize: 20, color: MUTE } }, { text: '3 區' }], 1200, 350, 640, 110, { size: 80, bold: true }),
     pill('= 18 筆', 1200, 480, { fill: KEY, line: INK, lw: 3, size: 110, h: 150, w: 480 }).name]);
-  s.clicks.push([T([{ text: '925 份 PDF', options: { breakLine: true } }, { text: '全部整理成 ' }, { text: '1 張總表', options: { highlight: 'FFD84A' } }], 1200, 700, 640, 130, { size: 38, bold: true, lsm: 1.2 })]);
+  s.clicks.push([T([{ text: '每個月 × 6 種材料', options: { breakLine: true } }, { text: '全部整理進 ' }, { text: '1 張總表', options: { highlight: 'FFD84A' } }], 1200, 700, 640, 130, { size: 38, bold: true, lsm: 1.2 })]);
 }
 notes(s);
 
@@ -271,14 +271,12 @@ notes(s);
 s = newSlide('s7', 'TITLE_NUM'); header(3, '整理：程式碼與執行畫面');
 {
   const k = card('code', 80, 160, 900, '程式碼：印出整理結果', 'consolidate_pdf.py', [
-    { file: 'c1.png', w: 1120, h: 442, lh: 20, bands: [{ row: 1, span: 3, label: '1' }, { row: 7, span: 1, label: '2' }, { row: 18, span: 1, label: '3' }] }]);
+    { file: 'c1.png', w: 1120, h: 442, lh: 20, bands: [{ row: 2, span: 1, label: '1' }, { row: 7, span: 1, label: '2' }] }]);
   const ay = 160 + k.h + 12; arrowPill(330, ay);
   const r = card('run', 80, ay + 56, 900, '執行結果', '實際執行後的視窗', [
-    { file: 'r1.png', w: 1020, h: 256, lh: 16, bands: [{ row: 1, span: 3, label: '1' }, { row: 6, span: 6, label: '2' }, { row: 15, span: 1, label: '3' }] }], [8, 54, 8, 14]);
-  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...stat(1060, 190, 780, 230, '成功讀取', '921', '/ 925 份', '錯誤 0 份')]);
-  s.clicks.push([...stat(1060, 450, 780, 190, '整理出價格', '15,316', '筆', null, true), ...stat(1060, 670, 780, 230, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
-  s.clicks.push([...k.bands['2'], ...r.bands['2']]);
-  s.clicks.push([...k.bands['3'], ...r.bands['3']]);
+    { file: 'r1b.png', w: 1020, h: 160, lh: 16, bands: [{ row: 0, span: 1, label: '1' }, { row: 4, span: 6, label: '2' }] }], [8, 54, 8, 14]);
+  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...stat(1060, 190, 780, 190, '整理出價格', '15,316', '筆', null, true), ...stat(1060, 410, 780, 230, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
+  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...stat(1060, 670, 780, 190, '材料種類', '6', '種，各自列出筆數')]);
 }
 notes(s);
 

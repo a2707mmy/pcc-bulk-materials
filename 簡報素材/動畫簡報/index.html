@@ -276,7 +276,7 @@ body.rec #hud,body.rec #prog{display:none}
     <div data-fx="up" data-in="L2+0.4" class="big" style="font-size:80px"><span style="color:var(--mute);font-size:40px;font-weight:700">規格</span> 6 種</div>
     <div data-fx="up" data-in="L3+0.4" class="big" style="font-size:80px;margin-top:6px">× <span style="color:var(--mute);font-size:40px;font-weight:700">地區</span> 3 區</div>
     <div data-fx="pop" data-in="L3+2.2" class="big" style="font-size:110px;margin-top:20px;display:inline-block;background:var(--key);padding:4px 34px;border-radius:20px;outline:4px solid var(--ink)">= 18 筆</div>
-    <div data-fx="up" data-in="L4+0.4" style="font-size:38px;font-weight:700;margin-top:70px;line-height:1.5">925 份 PDF<br>全部整理成 <mark>1 張總表</mark></div>
+    <div data-fx="up" data-in="L4+0.4" style="font-size:38px;font-weight:700;margin-top:70px;line-height:1.5">每個月 × 6 種材料<br>全部整理進 <mark>1 張總表</mark></div>
   </div>
 </section>
 
@@ -288,9 +288,8 @@ body.rec #hud,body.rec #prog{display:none}
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="2"/></svg>程式碼：印出整理結果<span>consolidate_pdf.py</span></div>
     <div class="body">
       <div class="shot" data-h="442" data-lh="20"><img src="img/c1.png" alt="">
-        <i class="band" data-row="1" data-span="3" data-fx="band" data-in="L2+0.2"><b>1</b></i>
-        <i class="band" data-row="7" data-span="1" data-fx="band" data-in="L4+0.2"><b>2</b></i>
-        <i class="band" data-row="18" data-span="1" data-fx="band" data-in="L5+0.2"><b>3</b></i>
+        <i class="band" data-row="2" data-span="1" data-fx="band" data-in="L2+0.2"><b>1</b></i>
+        <i class="band" data-row="7" data-span="1" data-fx="band" data-in="L3+0.2"><b>2</b></i>
       </div>
     </div>
   </div>
@@ -298,24 +297,22 @@ body.rec #hud,body.rec #prog{display:none}
   <div class="card run" data-fx="wipe" data-in="L1+1.8" data-dur="1.2">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>執行結果<span>實際執行後的視窗</span></div>
     <div class="body" style="padding-top:8px;padding-bottom:8px">
-      <div class="shot" data-h="256" data-lh="16"><img src="img/r1.png" alt="">
-        <i class="band" data-row="1" data-span="3" data-fx="band" data-in="L2+0.2"><b>1</b></i>
-        <i class="band" data-row="6" data-span="6" data-fx="band" data-in="L4+0.2"><b>2</b></i>
-        <i class="band" data-row="15" data-span="1" data-fx="band" data-in="L5+0.2"><b>3</b></i>
+      <div class="shot" data-h="160" data-lh="16"><img src="img/r1b.png" alt="">
+        <i class="band" data-row="0" data-span="1" data-fx="band" data-in="L2+0.2"><b>1</b></i>
+        <i class="band" data-row="4" data-span="6" data-fx="band" data-in="L3+0.2"><b>2</b></i>
       </div>
     </div>
   </div>
   </div>
-  <div class="stat" data-fx="left" data-in="L2+0.4" style="left:1060px;top:190px;width:780px">
-    <div class="u">成功讀取</div><div class="n big"><span data-fx="count" data-in="L2+0.4" data-dur="1.6" data-to="921">921</span><span style="font-size:48px;color:var(--mute)"> / 925 份</span></div>
-    <div class="u">錯誤 0 份</div>
+  <div class="stat k" data-fx="left" data-in="L2+0.4" style="left:1060px;top:190px;width:780px">
+    <div class="u" style="color:var(--ink)">整理出價格</div><div class="n big"><span data-fx="count" data-in="L2+0.4" data-dur="2" data-to="15316">15,316</span><span style="font-size:48px"> 筆</span></div>
   </div>
-  <div class="stat k" data-fx="left" data-in="L3+0.4" style="left:1060px;top:450px;width:780px">
-    <div class="u" style="color:var(--ink)">整理出價格</div><div class="n big"><span data-fx="count" data-in="L3+0.4" data-dur="2" data-to="15316">15,316</span><span style="font-size:48px"> 筆</span></div>
-  </div>
-  <div class="stat" data-fx="left" data-in="L3+3.4" style="left:1060px;top:670px;width:780px">
-    <div class="u">涵蓋期間</div><div class="n big"><span data-fx="count" data-in="L3+3.4" data-dur="1.4" data-to="147">147</span><span style="font-size:48px;color:var(--mute)"> 個月</span></div>
+  <div class="stat" data-fx="left" data-in="L2+3.4" style="left:1060px;top:410px;width:780px">
+    <div class="u">涵蓋期間</div><div class="n big"><span data-fx="count" data-in="L2+3.4" data-dur="1.4" data-to="147">147</span><span style="font-size:48px;color:var(--mute)"> 個月</span></div>
     <div class="u">民國 103 年 1 月～115 年 10 月</div>
+  </div>
+  <div class="stat" data-fx="left" data-in="L3+0.4" style="left:1060px;top:670px;width:780px">
+    <div class="u">材料種類</div><div class="n big">6<span style="font-size:48px;color:var(--mute)"> 種，各自列出筆數</span></div>
   </div>
 </section>
 
@@ -431,12 +428,10 @@ body.rec #hud,body.rec #prog{display:none}
  "s6":["第三步，整理。程式打開每一份 PDF，把表格裡的價格讀出來。",
        "像這份鋼筋價格表，一共有六種規格，",
        "每種規格有北、中、南三區的價格，所以讀出 18 筆。",
-       "925 份 PDF，全部用同樣的方式，整理成一張總表。"],
+       "每個月、每種材料的價格表，都用同樣的方式，整理進同一張總表。"],
  "s7":["這是整理程式，和它實際執行後的畫面。",
-       "925 份價格表，成功讀取 921 份，沒有任何錯誤。",
        "一共整理出 15,316 筆價格，涵蓋民國 103 年 1 月到 115 年 10 月，共 147 個月。",
-       "每種材料各有幾筆，也一一列出。",
-       "最後顯示「已寫入」，代表總表已經存好，可以上傳。"],
+       "六種材料各有幾筆，也一一列出。"],
  "s8":["第四步，上傳。整理好的總表和每次的執行紀錄，會自動上傳到雲端存放。",
        "上傳之後，雲端會自動做兩項檢查。",
        "第一，這次更新成功了嗎？成功就顯示「本次自動更新正常」；失敗就立刻寄信通知。",
