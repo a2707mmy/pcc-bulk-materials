@@ -225,15 +225,61 @@ notes(s);
 
 // ========== 4. 步驟 1 自動啟動 ==========
 s = newSlide('s4', 'TITLE_NUM'); header(1, '自動啟動');
-T('每週一 08:00', 1560, 80, 280, 40, { size: 26, bold: true, color: MUTE, align: 'right' });
 {
-  const k = card('code', 80, 190, 1120, '程式碼：自動啟動的主流程', 'run_pipeline.ps1', [
+  // 上半：排程圖示（每週一 → 早上 8 點 → 電腦自動執行）
+  const CY = 300, CAP = 420;
+  const days = ['日', '一', '二', '三', '四', '五', '六'];
+  days.forEach((d, i) => {
+    const on = i === 1, x = 110 + i * 64;
+    cur.addText(d, { shape: pres.ShapeType.roundRect, rectRadius: P(10), x: P(x), y: P(CY - 40), w: P(56), h: P(80),
+      fill: { color: on ? KEY : ZONE }, line: on ? { color: INK, width: 2 } : { type: 'none' }, color: on ? INK : MUTE,
+      fontSize: PT(30), bold: true, align: 'center', valign: 'middle', margin: 0, objectName: nm('day') });
+  });
+  T('每週一', 80, CAP, 500, 56, { size: 40, bold: true, align: 'center' });
+  L(590, CY, 860, CY, { color: PHB, w: 4, arrow: true });
+  const cx = 960, r = 75;
+  cur.addShape(pres.ShapeType.ellipse, { x: P(cx - r), y: P(CY - r), w: P(2 * r), h: P(2 * r), fill: { color: 'FFFFFF' }, line: { color: INK, width: 4 }, objectName: nm('clock') });
+  for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) L(cx + dx * 58, CY + dy * 58, cx + dx * 66, CY + dy * 66, { w: 3 });
+  L(cx, CY, cx, CY - 54, { w: 4.5 });
+  L(cx, CY, cx - 36, CY + 21, { w: 6 });
+  C(cx - 7, CY - 7, 14, { fill: INK });
+  T('早上 8 點', 710, CAP, 500, 56, { size: 40, bold: true, align: 'center' });
+  L(1060, CY, 1360, CY, { color: PHB, w: 4, arrow: true });
+  const mx = 1500;
+  R(mx - 110, CY - 82, 220, 140, { fill: INK, round: 0.08 });
+  R(mx - 96, CY - 68, 192, 112, { fill: '2B3138', round: 0 });
+  T('▶', mx - 96, CY - 68, 192, 112, { size: 56, color: KEY, align: 'center', valign: 'middle' });
+  R(mx - 14, CY + 58, 28, 26, { fill: INK, round: 0 });
+  R(mx - 62, CY + 84, 124, 12, { fill: INK, round: 0.5 });
+  T('電腦自動開始執行', 1250, CAP, 500, 56, { size: 40, bold: true, align: 'center' });
+  pill('電腦沒開機？開機後自動補跑', 1500 - 230, 490, { size: 26, h: 50, w: 460, fill: ZONE });
+
+  // 下半左：程式碼
+  const k = card('code', 80, 610, 920, '程式碼：自動啟動的主流程', 'run_pipeline.ps1', [
     { file: 'c4a.png', w: 1258, h: 262, lh: 20, bands: [{ row: 0, span: 1, label: 'A' }, { row: 6, span: 7, label: 'B' }] },
     { file: 'c4b.png', w: 1258, h: 82, lh: 20, bands: [{ row: 0, span: 4, label: 'C' }] }]);
-  ph(1260, 190, 580, 300, '待補畫面', 'Windows 工作排程器');
-  s.clicks.push([...k.bands.A, ...point(1260, 530, 580, 'A', '先下載新的價格表')]);
-  s.clicks.push([...k.bands.B, ...point(1260, 610, 580, 'B', '依下載結果決定下一步', '有新資料才整理；沒有或失敗就記下來')]);
-  s.clicks.push([...k.bands.C, ...point(1260, 724, 580, 'C', '資料和紀錄上傳到雲端')]);
+
+  // 下半右：依下載結果分流，最後一定留紀錄並上傳
+  const box = (t, x, y, w, h, o = {}) => {
+    const name = nm('node');
+    cur.addText(t, { shape: pres.ShapeType.roundRect, rectRadius: P(14), x: P(x), y: P(y), w: P(w), h: P(h),
+      fill: { color: o.fill || 'FFFFFF' }, line: { color: INK, width: 2 }, color: INK, fontSize: PT(o.size || 30), bold: true,
+      align: 'center', valign: 'middle', margin: 0, objectName: name });
+    return name;
+  };
+  const rows = [660, 790, 920], MID = 790;
+  const a1 = [box('下載\n價格表', 1040, MID - 60, 140, 120), C(1040 - 18, MID - 60 - 18, 40, { text: 'A', fill: KEY, color: INK, size: 24, line: INK, lw: 1.5 })];
+  const b1 = [L(1180, MID, 1210, MID, { w: 2.5 }), L(1210, rows[0], 1210, rows[2], { w: 2.5 })];
+  const lab = ['有新資料 → 先整理', '沒有新資料', '下載失敗'];
+  rows.forEach((y, i) => { b1.push(L(1210, y, 1240, y, { w: 2.5, arrow: true }), box(lab[i], 1240, y - 40, 330, 80, { size: 28, fill: ZONE })); });
+  b1.push(C(1240 - 18, rows[0] - 40 - 18, 40, { text: 'B', fill: KEY, color: INK, size: 24, line: INK, lw: 1.5 }));
+  const c1 = [];
+  rows.forEach(y => c1.push(L(1570, y, 1600, y, { w: 2.5 })));
+  c1.push(L(1600, rows[0], 1600, rows[2], { w: 2.5 }), L(1600, MID, 1630, MID, { w: 2.5, arrow: true }),
+    box('記一筆紀錄\n上傳雲端', 1630, MID - 70, 210, 140, { fill: KEY }), C(1630 - 18, MID - 70 - 18, 40, { text: 'C', fill: KEY, color: INK, size: 24, line: INK, lw: 1.5 }));
+  s.clicks.push([...k.bands.A, ...a1]);
+  s.clicks.push([...k.bands.B, ...b1]);
+  s.clicks.push([...k.bands.C, ...c1]);
 }
 notes(s);
 
