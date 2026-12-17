@@ -216,7 +216,7 @@ s = newSlide('s2', 'TITLE_ONLY'); header(null, '整個流程');
   const c5 = [pill('全程自動・無需人工', 1440, 60, { fill: KEY, line: INK, lw: 2, size: 32, h: 64 }).name];
   s.clicks.push(c1, c2, c3, c4, c5);
 }
-notes(s, [1, 1, 1, 1, 2]);
+notes(s, [1, 2, 3, 3, 3]);
 
 // ========== 3. 資料來源 ==========
 s = newSlide('s3', 'TITLE_ONLY'); header(null, '資料來源：工程會');
@@ -292,7 +292,7 @@ s = newSlide('s4', 'TITLE_NUM'); header(1, '自動啟動');
   s.clicks.push([...k.bands.B, ...b1]);
   s.clicks.push([...k.bands.C, ...c1]);
 }
-notes(s, [1, 1, 1]);
+notes(s);
 
 // ========== 5. 步驟 2 下載 ==========
 s = newSlide('s5', 'TITLE_NUM'); header(2, '下載新的價格表');
@@ -308,7 +308,7 @@ s = newSlide('s5', 'TITLE_NUM'); header(2, '下載新的價格表');
   s.clicks.push([a, ...r.names, ...r.bands.G2]);
   s.clicks.push([...r.bands.B, ...r.bands.C]);
 }
-notes(s, [1, 1, 1, 1, 2, 2]);
+notes(s, [1, 1, 2, 2, 3, 4]);
 
 // ========== 6. 步驟 3 整理（PDF → 總表） ==========
 s = newSlide('s6', 'TITLE_NUM'); header(3, '整理成一張價格表');
@@ -353,7 +353,7 @@ s = newSlide('s7', 'TITLE_NUM'); header(3, '整理：程式碼與執行畫面');
   s.clicks.push([...k.bands['1'], ...r.bands['1'], ...stat(1140, 180, 700, 220, '整理出價格', '15,316', '筆', null, true), ...stat(1140, 430, 700, 260, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
   s.clicks.push([...k.bands['2'], ...r.bands['2'], ...stat(1140, 720, 700, 220, '材料種類', '6', '種，各自列出筆數')]);
 }
-notes(s, [1, 1]);
+notes(s);
 
 // ========== 8. 步驟 4 上傳與檢查 ==========
 s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
@@ -375,7 +375,7 @@ s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
     shadow: { type: 'outer', color: '101418', opacity: 0.35, blur: 18, offset: 6, angle: 90 }, objectName: mn });
   s.clicks.push([mn, I('mail.png', 1160, my, mw, mh)]);
 }
-notes(s, [1, 1, 1, 2]);
+notes(s, [1, 1, 2, 3]);
 
 // ========== 9. 步驟 5 Power BI ==========
 s = newSlide('s9', 'TITLE_NUM'); header(5, 'Power BI 報表', { yellow: 1 });
