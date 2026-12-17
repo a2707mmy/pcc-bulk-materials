@@ -292,7 +292,7 @@ s = newSlide('s4', 'TITLE_NUM'); header(1, '自動啟動');
   s.clicks.push([...k.bands.B, ...b1]);
   s.clicks.push([...k.bands.C, ...c1]);
 }
-notes(s);
+notes(s, [1, 1, 1]);
 
 // ========== 5. 步驟 2 下載 ==========
 s = newSlide('s5', 'TITLE_NUM'); header(2, '下載新的價格表');
@@ -308,7 +308,7 @@ s = newSlide('s5', 'TITLE_NUM'); header(2, '下載新的價格表');
   s.clicks.push([a, ...r.names, ...r.bands.G2]);
   s.clicks.push([...r.bands.B, ...r.bands.C]);
 }
-notes(s, [1, 1, 2, 2, 3, 4]);
+notes(s, [1, 1, 1, 1, 2, 2]);
 
 // ========== 6. 步驟 3 整理（PDF → 總表） ==========
 s = newSlide('s6', 'TITLE_NUM'); header(3, '整理成一張價格表');
