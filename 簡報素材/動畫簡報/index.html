@@ -135,16 +135,16 @@ body.rec #hud,body.rec #prog{display:none}
     <div data-fx="up" data-in="L1+0.6" class="big" style="font-size:118px;line-height:1.15">每週<span style="background:var(--key);padding:0 18px;border-radius:12px;outline:4px solid var(--ink)">自動更新</span></div>
   </div>
   <div style="position:absolute;left:160px;top:720px;display:flex;align-items:center;gap:18px">
-    <span class="chip" data-fx="pop" data-in="L2">工程會網站</span><span data-fx="fade" data-in="L2+0.4" style="font-size:36px">→</span>
-    <span class="chip" data-fx="pop" data-in="L2+0.6">個人電腦</span><span data-fx="fade" data-in="L2+1.0" style="font-size:36px">→</span>
-    <span class="chip" data-fx="pop" data-in="L2+1.2">雲端（GitHub）</span><span data-fx="fade" data-in="L2+1.6" style="font-size:36px">→</span>
-    <span class="chip" data-fx="pop" data-in="L2+1.8" style="background:var(--key);outline:3px solid var(--ink)">Power BI 報表</span>
+    <span class="chip" data-fx="pop" data-in="L1+1.2">工程會網站</span><span data-fx="fade" data-in="L1+1.2" style="font-size:36px">→</span>
+    <span class="chip" data-fx="pop" data-in="L1+1.2">個人電腦</span><span data-fx="fade" data-in="L1+1.2" style="font-size:36px">→</span>
+    <span class="chip" data-fx="pop" data-in="L1+1.2">雲端（GitHub）</span><span data-fx="fade" data-in="L1+1.2" style="font-size:36px">→</span>
+    <span class="chip" data-fx="pop" data-in="L1+1.2" style="background:var(--key);outline:3px solid var(--ink)">Power BI 報表</span>
   </div>
 </section>
 
 <!-- ===== 2. 流程全貌 ===== -->
 <section class="scene" id="s2">
-  <div class="hd"><h2>整個流程</h2><span class="tag" data-fx="pop" data-in="L6" style="background:var(--key);color:var(--ink);padding:8px 26px;border-radius:40px;outline:3px solid var(--ink);font-size:32px">全程自動・無需人工</span></div>
+  <div class="hd"><h2>整個流程</h2><span class="tag" data-fx="pop" data-in="L4+0.4" style="background:var(--key);color:var(--ink);padding:8px 26px;border-radius:40px;outline:3px solid var(--ink);font-size:32px">全程自動・無需人工</span></div>
   <svg id="flow" viewBox="0 0 1120 530" style="position:absolute;left:150px;top:170px;width:1620px">
     <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101418"/></marker></defs>
     <g data-fx="fade" data-in="L1+3.0"><rect class="zone" x="10" y="20" width="220" height="490" rx="14"/><text class="zt" x="120" y="52" text-anchor="middle">政府網站</text></g>
@@ -158,48 +158,48 @@ body.rec #hud,body.rec #prog{display:none}
       <text class="t" x="340" y="111">自動啟動</text><text class="s" x="340" y="135">每週一 08:00 工作排程器</text>
       <rect x="340" y="148" width="142" height="24" rx="12" fill="var(--chip)"/><text class="c" x="411" y="165" text-anchor="middle">run_pipeline.ps1</text>
     </g>
-    <g data-fx="pop" data-in="L2+3.0">
+    <g data-fx="pop" data-in="L2+0.2">
       <rect class="box" x="30" y="205" width="180" height="120" rx="10"/>
       <text class="t" x="120" y="252" text-anchor="middle">工程會網站</text>
       <text class="s" x="120" y="280" text-anchor="middle">每月發布 6 種材料</text><text class="s" x="120" y="301" text-anchor="middle">價格 PDF</text>
     </g>
-    <g data-fx="fade" data-in="L2+3.8"><line class="ln" x1="410" y1="185" x2="410" y2="211" marker-end="url(#a)"/><line class="ln" x1="210" y1="265" x2="286" y2="265" marker-end="url(#a)"/><text class="lbl" x="248" y="255" text-anchor="middle">下載</text></g>
-    <g data-fx="pop" data-in="L2+4.2">
+    <g data-fx="fade" data-in="L2+0.2"><line class="ln" x1="410" y1="185" x2="410" y2="211" marker-end="url(#a)"/><line class="ln" x1="210" y1="265" x2="286" y2="265" marker-end="url(#a)"/><text class="lbl" x="248" y="255" text-anchor="middle">下載</text></g>
+    <g data-fx="pop" data-in="L2+0.2">
       <rect class="box" x="290" y="215" width="240" height="110" rx="10"/>
       <circle cx="316" cy="245" r="14" fill="#101418"/><text class="num" x="316" y="250" text-anchor="middle">2</text>
       <text class="t" x="340" y="251">下載新的 PDF</text><text class="s" x="340" y="275">已下載過的自動略過</text>
       <rect x="340" y="288" width="111" height="24" rx="12" fill="var(--chip)"/><text class="c" x="395" y="305" text-anchor="middle">fetch_pdf.py</text>
     </g>
-    <g data-fx="fade" data-in="L3"><line class="ln" x1="410" y1="325" x2="410" y2="351" marker-end="url(#a)"/></g>
+    <g data-fx="fade" data-in="L3+0.2"><line class="ln" x1="410" y1="325" x2="410" y2="351" marker-end="url(#a)"/></g>
     <g data-fx="pop" data-in="L3+0.2">
       <rect class="box" x="290" y="355" width="240" height="110" rx="10"/>
       <circle cx="316" cy="385" r="14" fill="#101418"/><text class="num" x="316" y="390" text-anchor="middle">3</text>
       <text class="t" x="340" y="391">整理成一張價格表</text><text class="s" x="340" y="415">讀出 PDF 裡的數字</text>
       <rect x="340" y="428" width="158" height="24" rx="12" fill="var(--chip)"/><text class="c" x="419" y="445" text-anchor="middle">consolidate_pdf.py</text>
     </g>
-    <g data-fx="fade" data-in="L3+2.8">
+    <g data-fx="fade" data-in="L3+0.2">
       <polyline points="530,410 575,410 575,265 596,265" fill="none" stroke="#101418" stroke-width="8" stroke-linejoin="round"/>
       <polyline points="530,410 575,410 575,265 596,265" fill="none" stroke="#ffd84a" stroke-width="4" stroke-linejoin="round"/>
       <path d="M592 253L608 265L592 277z" fill="#ffd84a" stroke="#101418" stroke-width="2" stroke-linejoin="round"/>
     </g>
-    <g data-fx="pop" data-in="L3+3.0">
+    <g data-fx="pop" data-in="L3+0.2">
       <rect x="549" y="296" width="52" height="82" rx="12" fill="#ffd84a" stroke="#101418" stroke-width="2"/>
       <text x="575" y="332" text-anchor="middle" style="font-size:17px;font-weight:700">自動</text><text x="575" y="358" text-anchor="middle" style="font-size:17px;font-weight:700">上傳</text>
     </g>
-    <g data-fx="pop" data-in="L3+3.6">
+    <g data-fx="pop" data-in="L3+0.2">
       <rect class="box" x="610" y="205" width="210" height="120" rx="10"/>
       <circle cx="636" cy="231" r="14" fill="#101418"/><text class="num" x="636" y="236" text-anchor="middle">4</text>
       <text class="t" x="715" y="257" text-anchor="middle">存放價格表</text><text class="s" x="715" y="281" text-anchor="middle">＋每次執行紀錄</text>
       <rect x="626" y="293" width="178" height="24" rx="12" fill="var(--chip)"/><text class="c" x="715" y="310" text-anchor="middle">run_pipeline.ps1 推送</text>
     </g>
-    <g data-fx="fade" data-in="L4+0.6"><line class="ln" x1="820" y1="265" x2="886" y2="265" marker-end="url(#a)"/><text class="lbl" x="853" y="255" text-anchor="middle">定時讀取</text></g>
-    <g data-fx="pop" data-in="L4+1.0">
+    <g data-fx="fade" data-in="L4+0.4"><line class="ln" x1="820" y1="265" x2="886" y2="265" marker-end="url(#a)"/><text class="lbl" x="853" y="255" text-anchor="middle">定時讀取</text></g>
+    <g data-fx="pop" data-in="L4+0.4">
       <rect x="890" y="205" width="200" height="120" rx="10" fill="#ffd84a" stroke="#101418" stroke-width="2"/>
       <circle cx="916" cy="231" r="14" fill="#101418"/><text x="916" y="236" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#ffd84a">5</text>
       <text class="t" x="990" y="257" text-anchor="middle">Power BI</text><text x="990" y="281" text-anchor="middle" style="font-size:14px">讀取價格表、更新報表</text>
       <rect x="911" y="293" width="158" height="24" rx="12" fill="#101418"/><text class="c" x="990" y="310" text-anchor="middle" style="fill:#ffd84a">pcc-materials.pbip</text>
     </g>
-    <g data-fx="pop" data-in="L5+0.4">
+    <g data-fx="pop" data-in="L4+0.4">
       <line class="ln dash" x1="715" y1="325" x2="715" y2="371" marker-end="url(#a)"/>
       <rect class="box dash" x="610" y="375" width="210" height="110" rx="10"/>
       <text class="t" x="715" y="405" text-anchor="middle">失敗時寄信通知</text><text class="s" x="715" y="429" text-anchor="middle">或超過 8 天沒執行</text>
@@ -213,61 +213,61 @@ body.rec #hud,body.rec #prog{display:none}
   <div class="hd"><h2>資料來源：工程會</h2></div>
   <div class="paper" data-fx="up" data-in="L1+0.3" style="left:80px;top:170px;width:760px">
     <img src="img/web_menu.png" alt="">
-    <i class="hlbox" data-fx="pop" data-in="L1+2.4" style="left:68.4%;top:26.5%;width:21.2%;height:9.6%"></i>
+    <i class="hlbox" data-fx="pop" data-in="L1+0.3" style="left:68.4%;top:26.5%;width:21.2%;height:9.6%"></i>
   </div>
   <div class="paper" data-fx="up" data-in="L2+0.1" style="left:80px;top:592px;width:760px">
     <img src="img/web_page.png" alt="">
-    <i class="hlbox" data-fx="band" data-in="L2+0.8" style="left:23.1%;top:50.6%;width:13.9%;height:44.5%"></i>
+    <i class="hlbox" data-fx="band" data-in="L2+0.1" style="left:23.1%;top:50.6%;width:13.9%;height:44.5%"></i>
   </div>
   <div class="paper" data-fx="wipe" data-in="L3+0.3" data-dur="1.2" style="left:900px;top:250px;width:940px">
     <img src="img/pdf.png" alt="">
-    <i class="hlbox" data-fx="fade" data-in="L4+0.4" style="left:50.6%;top:12%;width:47.4%;height:74%"></i>
+    <i class="hlbox" data-fx="fade" data-in="L3+0.3" style="left:50.6%;top:12%;width:47.4%;height:74%"></i>
   </div>
-  <div data-fx="pop" data-in="L3+1.0" style="position:absolute;left:1460px;top:190px;background:var(--ink);color:#fff;font-size:24px;font-weight:700;padding:6px 18px;border-radius:30px">真實 PDF・民國 115 年 10 月</div>
+  <div data-fx="pop" data-in="L3+0.3" style="position:absolute;left:1460px;top:190px;background:var(--ink);color:#fff;font-size:24px;font-weight:700;padding:6px 18px;border-radius:30px">真實 PDF・民國 115 年 10 月</div>
 </section>
 
 <!-- ===== 4. 步驟 1 自動啟動 ===== -->
 <section class="scene" id="s4">
   <div class="hd"><span class="no">1</span><h2>自動啟動</h2></div>
-  <div class="week" data-fx="up" data-in="L1+2.6" style="left:110px;top:260px"><span class="day">日</span><span class="day on">一</span><span class="day">二</span><span class="day">三</span><span class="day">四</span><span class="day">五</span><span class="day">六</span></div>
-  <div class="cap" data-fx="up" data-in="L1+2.8" style="left:80px">每週一</div>
-  <div class="harrow" data-fx="band" data-in="L1+3.4" style="left:590px;width:270px"></div>
-  <svg class="ico" data-fx="pop" data-in="L1+3.8" viewBox="0 0 160 160" style="left:880px;top:220px;width:160px">
+  <div class="week" data-fx="up" data-in="L1+0.3" style="left:110px;top:260px"><span class="day">日</span><span class="day on">一</span><span class="day">二</span><span class="day">三</span><span class="day">四</span><span class="day">五</span><span class="day">六</span></div>
+  <div class="cap" data-fx="up" data-in="L1+0.3" style="left:80px">每週一</div>
+  <div class="harrow" data-fx="band" data-in="L1+0.3" style="left:590px;width:270px"></div>
+  <svg class="ico" data-fx="pop" data-in="L1+0.3" viewBox="0 0 160 160" style="left:880px;top:220px;width:160px">
     <circle cx="80" cy="80" r="74" fill="#fff" stroke="#101418" stroke-width="7"/>
     <path d="M80 14v10M146 80h-10M80 146v-10M14 80h10" stroke="#101418" stroke-width="5"/>
     <path d="M80 80V26" stroke="#101418" stroke-width="7" stroke-linecap="round"/><path d="M80 80L44 101" stroke="#101418" stroke-width="10" stroke-linecap="round"/>
     <circle cx="80" cy="80" r="8" fill="#101418"/></svg>
-  <div class="cap" data-fx="up" data-in="L1+4.0" style="left:710px">早上 8 點</div>
-  <div class="harrow" data-fx="band" data-in="L1+4.4" style="left:1060px;width:300px"></div>
-  <svg class="ico" data-fx="pop" data-in="L1+4.8" viewBox="0 0 220 180" style="left:1390px;top:218px;width:220px">
+  <div class="cap" data-fx="up" data-in="L1+0.3" style="left:710px">早上 8 點</div>
+  <div class="harrow" data-fx="band" data-in="L1+0.3" style="left:1060px;width:300px"></div>
+  <svg class="ico" data-fx="pop" data-in="L1+0.3" viewBox="0 0 220 180" style="left:1390px;top:218px;width:220px">
     <rect x="0" y="0" width="220" height="140" rx="12" fill="#101418"/><rect x="14" y="14" width="192" height="112" fill="#2b3138"/>
     <path d="M96 48l34 22-34 22z" fill="#ffd84a"/><rect x="96" y="140" width="28" height="26" fill="#101418"/><rect x="48" y="166" width="124" height="12" rx="6" fill="#101418"/></svg>
-  <div class="cap" data-fx="up" data-in="L1+5.0" style="left:1250px">電腦自動開始執行</div>
-  <div class="chip" data-fx="pop" data-in="L1+6.2" style="position:absolute;left:1270px;top:490px;width:460px;justify-content:center;font-size:26px;padding:8px 0">電腦沒開機？開機後自動補跑</div>
-  <div class="card" data-fx="up" data-in="L2+0.0" style="left:80px;top:600px;width:920px">
+  <div class="cap" data-fx="up" data-in="L1+0.3" style="left:1250px">電腦自動開始執行</div>
+  <div class="chip" data-fx="pop" data-in="L1+0.3" style="position:absolute;left:1270px;top:490px;width:460px;justify-content:center;font-size:26px;padding:8px 0">電腦沒開機？開機後自動補跑</div>
+  <div class="card" data-fx="up" data-in="L1+0.3" style="left:80px;top:600px;width:920px">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="2"/></svg>程式碼：自動啟動的主流程<span>run_pipeline.ps1</span></div>
     <div class="body">
       <div class="shot" data-h="262" data-lh="20"><img src="img/c4a.png" alt="">
-        <i class="band" data-row="0" data-span="1" data-fx="band" data-in="L2+0.4"><b>A</b></i>
-        <i class="band" data-row="6" data-span="7" data-fx="band" data-in="L3+0.2"><b>B</b></i>
+        <i class="band" data-row="0" data-span="1" data-fx="band" data-in="L2+0.2"><b>A</b></i>
+        <i class="band" data-row="6" data-span="7" data-fx="band" data-in="L2+0.2"><b>B</b></i>
       </div>
       <div class="shot" data-h="82" data-lh="20"><img src="img/c4b.png" alt="">
-        <i class="band" data-row="0" data-span="4" data-fx="band" data-in="L4+0.2"><b>C</b></i>
+        <i class="band" data-row="0" data-span="4" data-fx="band" data-in="L2+0.2"><b>C</b></i>
       </div>
     </div>
   </div>
   <svg class="dg" viewBox="0 0 1920 1080">
     <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#101418"/></marker></defs>
-    <g data-fx="pop" data-in="L2+0.6"><rect class="nd" x="1040" y="715" width="140" height="120" rx="14"/><text x="1110" y="766">下載</text><text x="1110" y="804">價格表</text>
+    <g data-fx="pop" data-in="L2+0.2"><rect class="nd" x="1040" y="715" width="140" height="120" rx="14"/><text x="1110" y="766">下載</text><text x="1110" y="804">價格表</text>
       <circle class="bd" cx="1042" cy="717" r="20"/><text class="bt" x="1042" y="726">A</text></g>
-    <g data-fx="fade" data-in="L3+0.4"><path class="ln" d="M1180 775h30M1210 645v260"/>
+    <g data-fx="fade" data-in="L2+0.2"><path class="ln" d="M1180 775h30M1210 645v260"/>
       <path class="ln" d="M1210 645h28M1210 775h28M1210 905h28" marker-end="url(#a4)"/></g>
-    <g data-fx="pop" data-in="L3+0.6"><rect class="nd z" x="1240" y="605" width="330" height="80" rx="14"/><text x="1405" y="656">有新資料 → 先整理</text>
+    <g data-fx="pop" data-in="L2+0.2"><rect class="nd z" x="1240" y="605" width="330" height="80" rx="14"/><text x="1405" y="656">有新資料 → 先整理</text>
       <circle class="bd" cx="1242" cy="607" r="20"/><text class="bt" x="1242" y="616">B</text></g>
-    <g data-fx="pop" data-in="L3+3.6"><rect class="nd z" x="1240" y="735" width="330" height="80" rx="14"/><text x="1405" y="786">沒有新資料</text></g>
-    <g data-fx="pop" data-in="L3+4.8"><rect class="nd z" x="1240" y="865" width="330" height="80" rx="14"/><text x="1405" y="916">下載失敗</text></g>
-    <g data-fx="fade" data-in="L4+0.4"><path class="ln" d="M1570 645h30M1570 775h30M1570 905h30M1600 645v260"/><path class="ln" d="M1600 775h28" marker-end="url(#a4)"/></g>
-    <g data-fx="pop" data-in="L4+0.8"><rect class="nd k" x="1630" y="705" width="210" height="140" rx="14"/><text x="1735" y="766">記一筆紀錄</text><text x="1735" y="806">上傳雲端</text>
+    <g data-fx="pop" data-in="L2+0.2"><rect class="nd z" x="1240" y="735" width="330" height="80" rx="14"/><text x="1405" y="786">沒有新資料</text></g>
+    <g data-fx="pop" data-in="L2+0.2"><rect class="nd z" x="1240" y="865" width="330" height="80" rx="14"/><text x="1405" y="916">下載失敗</text></g>
+    <g data-fx="fade" data-in="L2+0.2"><path class="ln" d="M1570 645h30M1570 775h30M1570 905h30M1600 645v260"/><path class="ln" d="M1600 775h28" marker-end="url(#a4)"/></g>
+    <g data-fx="pop" data-in="L2+0.2"><rect class="nd k" x="1630" y="705" width="210" height="140" rx="14"/><text x="1735" y="766">記一筆紀錄</text><text x="1735" y="806">上傳雲端</text>
       <circle class="bd" cx="1632" cy="707" r="20"/><text class="bt" x="1632" y="716">C</text></g>
   </svg>
 </section>
@@ -280,27 +280,27 @@ body.rec #hud,body.rec #prog{display:none}
     <div class="body">
       <div class="shot" data-h="542" data-lh="20"><img src="img/c3.png" alt="">
         <i class="band" data-row="2" data-span="3" data-fx="band" data-in="L2+0.2"><b>D</b></i>
-        <i class="band" data-row="7" data-span="4" data-fx="band" data-in="L3+0.2"><b>E</b></i>
-        <i class="band" data-row="20" data-span="1" data-fx="band" data-in="L4+0.2"><b>F</b></i>
-        <i class="band" data-row="24" data-span="1" data-fx="band" data-in="L5+0.2"><b>G</b></i>
+        <i class="band" data-row="7" data-span="4" data-fx="band" data-in="L2+0.2"><b>E</b></i>
+        <i class="band" data-row="20" data-span="1" data-fx="band" data-in="L2+0.2"><b>F</b></i>
+        <i class="band" data-row="24" data-span="1" data-fx="band" data-in="L2+0.2"><b>G</b></i>
       </div>
     </div>
   </div>
   <div class="col" style="left:1140px;top:170px;width:700px;gap:26px">
     <div class="pt" data-fx="left" data-in="L2+0.2"><b class="mk">D</b><span>下載過的直接略過<small>不會重複下載</small></span></div>
-    <div class="pt" data-fx="left" data-in="L3+0.2"><b class="mk">E</b><span>一份失敗，繼續下一份<small>不會整批中斷</small></span></div>
-    <div class="pt" data-fx="left" data-in="L4+0.2"><b class="mk">F</b><span>每份間隔 0.15 秒<small>不造成政府網站負擔</small></span></div>
-    <div class="pt" data-fx="left" data-in="L5+0.2"><b class="mk">G</b><span>回報新增、已存在、失敗各幾份</span></div>
+    <div class="pt" data-fx="left" data-in="L2+0.2"><b class="mk">E</b><span>一份失敗，繼續下一份<small>不會整批中斷</small></span></div>
+    <div class="pt" data-fx="left" data-in="L2+0.2"><b class="mk">F</b><span>每份間隔 0.15 秒<small>不造成政府網站負擔</small></span></div>
+    <div class="pt" data-fx="left" data-in="L2+0.2"><b class="mk">G</b><span>回報新增、已存在、失敗各幾份</span></div>
   </div>
   <div class="stack" style="left:1140px;top:566px;width:700px">
-    <div class="arrow" data-fx="pop" data-in="L6+0.1"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
-    <div class="card run" data-fx="wipe" data-in="L6+0.5" data-dur="1">
+    <div class="arrow" data-fx="pop" data-in="L6+0.3"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
+    <div class="card run" data-fx="wipe" data-in="L6+0.3" data-dur="1">
       <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>執行結果<span>排程實際執行的紀錄</span></div>
       <div class="body" style="padding-top:6px;padding-bottom:6px">
         <div class="shot" data-h="208" data-lh="16"><img src="img/r0.png" alt="">
-          <i class="band" data-row="5" data-span="1" data-fx="band" data-in="L6+1.6"><b>G</b></i>
-          <i class="band" data-row="6" data-span="2" data-fx="band" data-in="L7+0.2" data-col="1"><b>B</b></i>
-          <i class="band" data-row="8" data-span="5" data-fx="band" data-in="L7+2.4"><b>C</b></i>
+          <i class="band" data-row="5" data-span="1" data-fx="band" data-in="L6+0.3"><b>G</b></i>
+          <i class="band" data-row="6" data-span="2" data-fx="band" data-in="L6+0.3" data-col="1"><b>B</b></i>
+          <i class="band" data-row="8" data-span="5" data-fx="band" data-in="L6+0.3"><b>C</b></i>
         </div>
       </div>
     </div>
@@ -312,15 +312,15 @@ body.rec #hud,body.rec #prog{display:none}
   <div class="hd"><span class="no">3</span><h2>整理成一張價格表</h2></div>
   <div class="paper" data-fx="up" data-in="L1+0.4" style="left:80px;top:190px;width:900px">
     <img src="img/pdf.png" alt="">
-    <i class="hlbox" data-fx="band" data-in="L2+0.3" style="left:2.5%;top:22.8%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+0.6" style="left:2.5%;top:33.3%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+0.9" style="left:2.5%;top:43.8%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+1.2" style="left:2.5%;top:54.3%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+1.5" style="left:2.5%;top:64.8%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+1.8" style="left:2.5%;top:75.3%;width:95%;height:10.4%"></i>
+    <i class="hlbox" data-fx="band" data-in="L2+0.3" style="left:2.5%;top:22.8%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+0.3" style="left:2.5%;top:33.3%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+0.3" style="left:2.5%;top:43.8%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+0.3" style="left:2.5%;top:54.3%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+0.3" style="left:2.5%;top:64.8%;width:95%;height:10.4%"></i><i class="hlbox" data-fx="band" data-in="L2+0.3" style="left:2.5%;top:75.3%;width:95%;height:10.4%"></i>
   </div>
-  <div class="chip" data-fx="pop" data-in="L2+0.4" style="position:absolute;left:1060px;top:170px;font-size:34px;font-weight:900">規格 6 種</div>
-  <div class="chip" data-fx="pop" data-in="L3+2.4" style="position:absolute;left:1300px;top:170px;font-size:34px;font-weight:900;background:var(--key);outline:3px solid var(--ink)">× 3 區 ＝ 18 筆</div>
+  <div class="chip" data-fx="pop" data-in="L2+0.3" style="position:absolute;left:1060px;top:170px;font-size:34px;font-weight:900">規格 6 種</div>
+  <div class="chip" data-fx="pop" data-in="L3+0.2" style="position:absolute;left:1300px;top:170px;font-size:34px;font-weight:900;background:var(--key);outline:3px solid var(--ink)">× 3 區 ＝ 18 筆</div>
   <div class="tblw" data-fx="wipe" data-in="L3+0.2" data-dur="1.6" style="left:1060px;top:262px;width:780px">
     <table class="tbl"><thead><tr><th>月份</th><th>材料</th><th>規格</th><th>地區</th><th class=num>價格（元/噸）</th></tr></thead><tbody><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD280　D10mm</td><td>北區</td><td class=num>18,750</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD280　D10mm</td><td>中區</td><td class=num>18,600</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD280　D10mm</td><td>南區</td><td class=num>18,133</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD280　D16mm</td><td>北區</td><td class=num>18,400</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD280　D16mm</td><td>中區</td><td class=num>18,300</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD280　D16mm</td><td>南區</td><td class=num>17,733</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD280W　D10mm</td><td>北區</td><td class=num>18,950</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD280W　D10mm</td><td>中區</td><td class=num>18,800</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD280W　D10mm</td><td>南區</td><td class=num>18,367</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD280W　D16mm</td><td>北區</td><td class=num>18,600</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD280W　D16mm</td><td>中區</td><td class=num>18,500</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD280W　D16mm</td><td>南區</td><td class=num>17,967</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD420W　D32mm</td><td>北區</td><td class=num>19,500</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD420W　D32mm</td><td>中區</td><td class=num>19,300</td></tr><tr class=alt><td>115-10</td><td>鋼筋</td><td>SD420W　D32mm</td><td>南區</td><td class=num>18,800</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD420W　D36mm</td><td>北區</td><td class=num>19,900</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD420W　D36mm</td><td>中區</td><td class=num>19,700</td></tr><tr><td>115-10</td><td>鋼筋</td><td>SD420W　D36mm</td><td>南區</td><td class=num>19,200</td></tr></tbody></table>
   </div>
-  <div data-fx="fade" data-in="L3+1.8" style="position:absolute;left:1060px;top:894px;width:780px;text-align:right;font-size:22px;color:var(--mute)">整理後：總表中這個月的鋼筋</div>
-  <div data-fx="up" data-in="L4+0.4" style="position:absolute;left:80px;top:870px;font-size:38px;font-weight:700">每個月 × 6 種材料，全部整理進 <mark>1 張總表</mark></div>
+  <div data-fx="fade" data-in="L3+0.2" style="position:absolute;left:1060px;top:894px;width:780px;text-align:right;font-size:22px;color:var(--mute)">整理後：總表中這個月的鋼筋</div>
+  <div data-fx="up" data-in="L3+0.2" style="position:absolute;left:80px;top:870px;font-size:38px;font-weight:700">每個月 × 6 種材料，全部整理進 <mark>1 張總表</mark></div>
 </section>
 
 <!-- ===== 7. 步驟 3 整理（程式碼與執行畫面） ===== -->
@@ -332,29 +332,29 @@ body.rec #hud,body.rec #prog{display:none}
     <div class="body">
       <div class="shot" data-h="442" data-lh="20"><img src="img/c1.png" alt="">
         <i class="band" data-row="2" data-span="1" data-fx="band" data-in="L2+0.2"><b>1</b></i>
-        <i class="band" data-row="7" data-span="1" data-fx="band" data-in="L3+0.2"><b>2</b></i>
+        <i class="band" data-row="7" data-span="1" data-fx="band" data-in="L2+0.2"><b>2</b></i>
       </div>
     </div>
   </div>
-  <div class="arrow" data-fx="pop" data-in="L1+1.4"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
-  <div class="card run" data-fx="wipe" data-in="L1+1.8" data-dur="1.2">
+  <div class="arrow" data-fx="pop" data-in="L1+0.2"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
+  <div class="card run" data-fx="wipe" data-in="L1+0.2" data-dur="1.2">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>執行結果<span>實際執行後的視窗</span></div>
     <div class="body" style="padding-top:8px;padding-bottom:8px">
       <div class="shot" data-h="160" data-lh="16"><img src="img/r1b.png" alt="">
         <i class="band" data-row="0" data-span="1" data-fx="band" data-in="L2+0.2"><b>1</b></i>
-        <i class="band" data-row="4" data-span="6" data-fx="band" data-in="L3+0.2"><b>2</b></i>
+        <i class="band" data-row="4" data-span="6" data-fx="band" data-in="L2+0.2"><b>2</b></i>
       </div>
     </div>
   </div>
   </div>
-  <div class="stat k" data-fx="left" data-in="L2+0.4" style="left:1140px;top:180px;width:700px;height:220px">
-    <div class="u" style="color:var(--ink)">整理出價格</div><div class="n big"><span data-fx="count" data-in="L2+0.4" data-dur="2" data-to="15316">15,316</span><span style="font-size:48px"> 筆</span></div>
+  <div class="stat k" data-fx="left" data-in="L2+0.2" style="left:1140px;top:180px;width:700px;height:220px">
+    <div class="u" style="color:var(--ink)">整理出價格</div><div class="n big"><span data-fx="count" data-in="L2+0.2" data-dur="2" data-to="15316">15,316</span><span style="font-size:48px"> 筆</span></div>
   </div>
-  <div class="stat" data-fx="left" data-in="L2+3.4" style="left:1140px;top:430px;width:700px;height:260px">
-    <div class="u">涵蓋期間</div><div class="n big"><span data-fx="count" data-in="L2+3.4" data-dur="1.4" data-to="147">147</span><span style="font-size:48px;color:var(--mute)"> 個月</span></div>
+  <div class="stat" data-fx="left" data-in="L2+0.2" style="left:1140px;top:430px;width:700px;height:260px">
+    <div class="u">涵蓋期間</div><div class="n big"><span data-fx="count" data-in="L2+0.2" data-dur="1.4" data-to="147">147</span><span style="font-size:48px;color:var(--mute)"> 個月</span></div>
     <div class="u">民國 103 年 1 月～115 年 10 月</div>
   </div>
-  <div class="stat" data-fx="left" data-in="L3+0.4" style="left:1140px;top:720px;width:700px;height:220px">
+  <div class="stat" data-fx="left" data-in="L2+0.2" style="left:1140px;top:720px;width:700px;height:220px">
     <div class="u">材料種類</div><div class="n big">6<span style="font-size:48px;color:var(--mute)"> 種，各自列出筆數</span></div>
   </div>
 </section>
@@ -363,32 +363,32 @@ body.rec #hud,body.rec #prog{display:none}
 <section class="scene" id="s8">
   <div class="hd"><span class="no">4</span><h2>上傳雲端・自動檢查</h2></div>
   <div class="stack" style="left:80px;top:160px;width:1000px">
-  <div class="card" data-fx="up" data-in="L2+0.2">
+  <div class="card" data-fx="up" data-in="L1+0.3">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h8M9 16h8M9 8h4" stroke="currentColor" stroke-width="2"/></svg>程式碼：兩項自動檢查<span>check_run_history.py</span></div>
     <div class="body">
       <div class="shot" data-h="482" data-lh="20"><img src="img/c2.png" alt="">
-        <i class="band" data-row="3" data-span="1" data-fx="band" data-in="L3+0.2"><b>1</b></i>
-        <i class="band" data-row="19" data-span="1" data-fx="band" data-in="L4+0.2"><b>2</b></i>
+        <i class="band" data-row="3" data-span="1" data-fx="band" data-in="L2+0.2"><b>1</b></i>
+        <i class="band" data-row="19" data-span="1" data-fx="band" data-in="L2+0.2"><b>2</b></i>
       </div>
     </div>
   </div>
-  <div class="arrow" data-fx="pop" data-in="L2+1.2"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
-  <div class="card run" data-fx="wipe" data-in="L2+1.6" data-dur="1">
+  <div class="arrow" data-fx="pop" data-in="L1+0.3"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>執行後，視窗顯示的結果</div>
+  <div class="card run" data-fx="wipe" data-in="L1+0.3" data-dur="1">
     <div class="bar"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>執行結果<span>實際執行後的視窗</span></div>
     <div class="body" style="padding-top:6px;padding-bottom:6px">
       <div class="shot" data-h="80" data-lh="16"><img src="img/r2.png" alt="">
-        <i class="band" data-row="1" data-span="2" data-fx="band" data-in="L3+0.2"><b>1</b></i>
-        <i class="band" data-row="3" data-span="2" data-fx="band" data-in="L4+0.2"><b>2</b></i>
+        <i class="band" data-row="1" data-span="2" data-fx="band" data-in="L2+0.2"><b>1</b></i>
+        <i class="band" data-row="3" data-span="2" data-fx="band" data-in="L2+0.2"><b>2</b></i>
       </div>
     </div>
   </div>
   </div>
-  <div class="paper" data-fx="up" data-in="L1+0.6" style="left:1140px;top:170px;width:700px;border-color:#3d444d"><img src="img/gh_commits.png" alt=""></div>
-  <div class="col" style="left:1140px;top:545px;width:700px;gap:34px">
-    <div class="pt" data-fx="left" data-in="L3+0.2"><b class="mk">1</b><span>每次上傳後：更新成功了嗎？<small>成功顯示「本次自動更新正常」</small></span></div>
-    <div class="pt" data-fx="left" data-in="L4+0.2"><b class="mk">2</b><span>每週二晚上：多久沒更新？<small>超過 8 天就寄信提醒</small></span></div>
+  <div class="paper" data-fx="up" data-in="L2+0.2" style="left:1140px;top:170px;width:700px;border-color:#3d444d"><img src="img/gh_commits.png" alt=""></div>
+  <div class="col" style="left:1140px;top:540px;width:700px;gap:24px">
+    <div class="pt" data-fx="left" data-in="L2+0.2"><b class="mk">1</b><span>每次上傳後：更新成功了嗎？<small>成功顯示「本次自動更新正常」</small></span></div>
+    <div class="pt" data-fx="left" data-in="L2+0.2"><b class="mk">2</b><span>每週二晚上：多久沒更新？<small>超過 8 天就寄信提醒</small></span></div>
   </div>
-  <div class="paper" data-fx="pop" data-in="L5+0.2" style="left:1090px;top:168px;width:800px;box-shadow:0 10px 36px rgba(16,20,24,.45)"><img src="img/mail.png" alt=""></div>
+  <div class="paper" data-fx="pop" data-in="L2+0.2" style="left:1210px;top:730px;width:560px;box-shadow:0 10px 36px rgba(16,20,24,.45)"><img src="img/mail.png" alt=""></div>
 </section>
 
 <!-- ===== 9. 步驟 5 Power BI ===== -->
@@ -398,29 +398,29 @@ body.rec #hud,body.rec #prog{display:none}
     <img src="img/powerbi.png" alt="">
     <i class="hlbox" data-fx="pop" data-in="L2+0.3" style="left:76.2%;top:4%;width:10.3%;height:3.7%"></i>
   </div>
-  <div class="stat k" data-fx="left" data-in="L1+2.6" style="left:1390px;top:240px;width:450px">
+  <div class="stat k" data-fx="left" data-in="L2+0.3" style="left:1390px;top:240px;width:450px">
     <div class="u" style="color:var(--ink)">每天自動讀取</div><div class="n big">12:00</div>
   </div>
-  <div data-fx="up" data-in="L2+0.4" style="position:absolute;left:1390px;top:520px;width:450px;font-size:40px;font-weight:700;line-height:1.5">打開報表，看到的<br>就是<mark>最新價格</mark></div>
+  <div data-fx="up" data-in="L2+0.3" style="position:absolute;left:1390px;top:520px;width:450px;font-size:40px;font-weight:700;line-height:1.5">打開報表，看到的<br>就是<mark>最新價格</mark></div>
 </section>
 
 <!-- ===== 10. 成果與效益 ===== -->
 <section class="scene" id="s10">
   <div class="hd"><h2>成果與效益</h2></div>
-  <div class="stat k" data-fx="up" data-in="L1+2.2" style="left:80px;top:170px;width:560px;height:220px">
-    <div class="u" style="color:var(--ink)">節省行政工時</div><div class="n big"><span data-fx="count" data-in="L1+2.2" data-dur="1.4" data-to="72">72</span><span style="font-size:46px"> 人時／年</span></div><div class="u" style="color:var(--ink)">每月 6 人時</div>
+  <div class="stat k" data-fx="up" data-in="L1+0.3" style="left:80px;top:170px;width:560px;height:220px">
+    <div class="u" style="color:var(--ink)">節省行政工時</div><div class="n big"><span data-fx="count" data-in="L1+0.3" data-dur="1.4" data-to="72">72</span><span style="font-size:46px"> 人時／年</span></div><div class="u" style="color:var(--ink)">每月 6 人時</div>
   </div>
-  <div class="stat" data-fx="up" data-in="L1+5.2" style="left:680px;top:170px;width:560px;height:220px">
+  <div class="stat" data-fx="up" data-in="L1+0.3" style="left:680px;top:170px;width:560px;height:220px">
     <div class="u">新增經費</div><div class="n big">0<span style="font-size:46px;color:var(--mute)"> 元</span></div><div class="u">免費開源工具</div>
   </div>
-  <div class="stat" data-fx="up" data-in="L1+7.4" style="left:1280px;top:170px;width:560px;height:220px">
+  <div class="stat" data-fx="up" data-in="L1+0.3" style="left:1280px;top:170px;width:560px;height:220px">
     <div class="u">查詢、製圖效率提升</div><div class="n big">90%<span style="font-size:46px;color:var(--mute)"> 以上</span></div><div class="u">比較圖由 30～60 分鐘變即時</div>
   </div>
-  <div data-fx="fade" data-in="L2+0.1" style="position:absolute;left:520px;top:418px;font-size:26px;font-weight:700;color:var(--mute)">以前（人工）</div>
-  <div data-fx="fade" data-in="L2+0.1" style="position:absolute;left:1220px;top:418px;font-size:26px;font-weight:700;color:var(--mute)">現在（自動化）</div>
-  <div class="ba alt" data-fx="up" data-in="L2+0.2" style="top:462px"><b>每月資料更新</b><span><b>每月 2 人時</b><small>下載、登打、重繪圖表</small></span><i>→</i><span><b><mark>全自動</mark></b><small>每週自動檢查更新</small></span></div>
-  <div class="ba" data-fx="up" data-in="L2+4.3" style="top:572px"><b>各科室查價整理</b><span><b>每月 4 人時</b><small>依需求篩選、計算、繪圖</small></span><i>→</i><span><b><mark>選單即時查詢</mark></b><small>圖表可直接匯出</small></span></div>
-  <div class="ba alt" data-fx="up" data-in="L2+8.6" style="top:682px"><b>特定材料比較圖</b><span><b>30～60 分鐘／次</b><small>人工重新篩選、拉圖</small></span><i>→</i><span><b><mark>即時呈現</mark></b></span></div>
+  <div data-fx="fade" data-in="L1+0.3" style="position:absolute;left:520px;top:418px;font-size:26px;font-weight:700;color:var(--mute)">以前（人工）</div>
+  <div data-fx="fade" data-in="L1+0.3" style="position:absolute;left:1220px;top:418px;font-size:26px;font-weight:700;color:var(--mute)">現在（自動化）</div>
+  <div class="ba alt" data-fx="up" data-in="L1+0.3" style="top:462px"><b>每月資料更新</b><span><b>每月 2 人時</b><small>下載、登打、重繪圖表</small></span><i>→</i><span><b><mark>全自動</mark></b><small>每週自動檢查更新</small></span></div>
+  <div class="ba" data-fx="up" data-in="L1+0.3" style="top:572px"><b>各科室查價整理</b><span><b>每月 4 人時</b><small>依需求篩選、計算、繪圖</small></span><i>→</i><span><b><mark>選單即時查詢</mark></b><small>圖表可直接匯出</small></span></div>
+  <div class="ba alt" data-fx="up" data-in="L1+0.3" style="top:682px"><b>特定材料比較圖</b><span><b>30～60 分鐘／次</b><small>人工重新篩選、拉圖</small></span><i>→</i><span><b><mark>即時呈現</mark></b></span></div>
   <div data-fx="pop" data-in="L3+0.3" class="big" style="position:absolute;left:80px;right:80px;top:808px;text-align:center;font-size:64px;background:var(--key);border-radius:24px;outline:4px solid var(--ink);padding:14px 0">從下載到報表，全程自動</div>
 </section>
 
