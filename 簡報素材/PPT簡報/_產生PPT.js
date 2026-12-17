@@ -44,7 +44,7 @@ function T(text, x, y, w, h, o = {}) {
   const name = nm(o.name || 'txt');
   cur.addText(text, { x: P(x), y: P(y), w: P(w), h: P(h), fontSize: PT(o.size || 30), bold: !!o.bold, color: o.color || INK,
     align: o.align || 'left', valign: o.valign || 'top', margin: 0, isTextBox: true, fontFace: o.font, objectName: name,
-    fill: o.fill ? { color: o.fill } : undefined, paraSpaceAfter: o.psa, lineSpacingMultiple: o.lsm, fit: 'none' });
+    fill: o.fill ? { color: o.fill } : undefined, paraSpaceAfter: o.psa, lineSpacingMultiple: o.lsPt ? undefined : o.lsm, lineSpacing: o.lsPt, fit: 'none' });
   return name;
 }
 function R(x, y, w, h, o = {}) {
@@ -211,15 +211,15 @@ notes(s);
 s = newSlide('s3', 'TITLE_ONLY'); header(null, '資料來源：工程會');
 {
   // 左上：網站選單（技術雲 → 價格資料庫 → 大宗資材市場價格）；左下：查詢頁的報表項目
-  const k1 = 720 / 886, mh = Math.round(460 * k1);
-  R(80, 170, 720, mh, { line: 'C9CFD5', lw: 1, round: 0 }); I('web_menu.png', 80, 170, 720, mh);
+  const LW = 800, k1 = LW / 886, mh = Math.round(460 * k1);
+  R(80, 170, LW, mh, { line: 'C9CFD5', lw: 1, round: 0 }); I('web_menu.png', 80, 170, LW, mh);
   R(80 + 606 * k1, 170 + 122 * k1, 188 * k1, 44 * k1, { line: KEY, lw: 4, fill: KEY, tr: 75, round: 0.15 });
-  const k2 = 720 / 1125, py = 170 + mh + 30, pgh = Math.round(490 * k2);
-  s.clicks.push([R(80, py, 720, pgh, { line: 'C9CFD5', lw: 1, round: 0 }), I('web_page.png', 80, py, 720, pgh),
+  const k2 = LW / 1125, py = 170 + mh + 30, pgh = Math.round(490 * k2);
+  s.clicks.push([R(80, py, LW, pgh, { line: 'C9CFD5', lw: 1, round: 0 }), I('web_page.png', 80, py, LW, pgh),
     R(80 + 260 * k2, py + 248 * k2, 156 * k2, 218 * k2, { line: KEY, lw: 4, fill: KEY, tr: 75, round: 0.05 })]);
-  const pw = 980, phh = Math.round(pw * 1010 / 1394);
-  s.clicks.push([R(860, 190, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }), I('pdf.png', 860, 190, pw, phh), pill('真實 PDF・民國 115 年 10 月', 1460, 136, { fill: INK, color: 'FFFFFF', size: 24, h: 44, w: 380 }).name]);
-  s.clicks.push([R(860 + pw * 0.506, 190 + phh * 0.12, pw * 0.474, phh * 0.74, { fill: KEY, tr: 80, line: KEY, lw: 3.5, round: 0.02 })]);
+  const pw = 920, phh = Math.round(pw * 1010 / 1394), PX = 920, PY = 250;
+  s.clicks.push([R(PX, PY, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }), I('pdf.png', PX, PY, pw, phh), pill('真實 PDF・民國 115 年 10 月', PX + pw - 380, PY - 60, { fill: INK, color: 'FFFFFF', size: 24, h: 44, w: 380 }).name]);
+  s.clicks.push([R(PX + pw * 0.506, PY + phh * 0.12, pw * 0.474, phh * 0.74, { fill: KEY, tr: 80, line: KEY, lw: 3.5, round: 0.02 })]);
 }
 notes(s);
 
@@ -286,65 +286,83 @@ notes(s);
 // ========== 5. 步驟 2 下載 ==========
 s = newSlide('s5', 'TITLE_NUM'); header(2, '下載新的價格表');
 {
-  const k = card('code', 80, 160, 900, '程式碼：下載價格表', 'fetch_pdf.py', [
+  const k = card('code', 80, 160, 1000, '程式碼：下載價格表', 'fetch_pdf.py', [
     { file: 'c3.png', w: 840, h: 542, lh: 20, bands: [{ row: 2, span: 3, label: 'D' }, { row: 7, span: 4, label: 'E' }, { row: 20, span: 1, label: 'F' }, { row: 24, span: 1, label: 'G' }] }]);
   const pts = [['D', '下載過的直接略過', '不會重複下載'], ['E', '一份失敗，繼續下一份', '不會整批中斷'], ['F', '每份間隔 0.15 秒', '不造成政府網站負擔'], ['G', '回報新增、已存在、失敗各幾份']];
-  let y = 170;
-  for (const [m, t, sm] of pts) { s.clicks.push([...k.bands[m], ...point(1060, y, 780, m, t, sm)]); y += sm ? 98 : 64; }
-  const a = arrowPill(1250, 530);
-  const r = card('run', 1060, 586, 780, '執行結果', '排程實際執行的紀錄', [
+  let y = 180;
+  for (const [m, t, sm] of pts) { s.clicks.push([...k.bands[m], ...point(1140, y, 700, m, t, sm)]); y += sm ? 112 : 64; }
+  const a = arrowPill(1290, 596);
+  const r = card('run', 1140, 656, 700, '執行結果', '排程實際執行的紀錄', [
     { file: 'r0.png', w: 600, h: 208, lh: 16, bands: [{ row: 5, span: 1, label: 'G', key: 'G2' }, { row: 6, span: 2, label: 'B', col: 1 }, { row: 8, span: 5, label: 'C' }] }], [6, 54, 6, 14]);
   s.clicks.push([a, ...r.names, ...r.bands.G2]);
   s.clicks.push([...r.bands.B, ...r.bands.C]);
 }
 notes(s);
 
-// ========== 6. 步驟 3 整理（PDF） ==========
+// ========== 6. 步驟 3 整理（PDF → 總表） ==========
 s = newSlide('s6', 'TITLE_NUM'); header(3, '整理成一張價格表');
 {
-  const pw = 1050, phh = Math.round(pw * 1010 / 1394);
-  R(80, 180, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }); I('pdf.png', 80, 180, pw, phh);
+  const pw = 900, phh = Math.round(pw * 1010 / 1394), PY = 190;
+  R(80, PY, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }); I('pdf.png', 80, PY, pw, phh);
   const rows = [];
-  for (let i = 0; i < 6; i++) rows.push(R(80 + pw * 0.025, 180 + phh * (0.228 + 0.105 * i), pw * 0.95, phh * 0.104, { fill: KEY, tr: 80, line: KEY, lw: 3, round: 0.04 }));
-  s.clicks.push([...rows, T([{ text: '規格 ', options: { fontSize: 20, color: MUTE } }, { text: '6 種' }], 1200, 240, 640, 110, { size: 80, bold: true })]);
-  s.clicks.push([T([{ text: '× ' }, { text: '地區 ', options: { fontSize: 20, color: MUTE } }, { text: '3 區' }], 1200, 350, 640, 110, { size: 80, bold: true }),
-    pill('= 18 筆', 1200, 480, { fill: KEY, line: INK, lw: 3, size: 110, h: 150, w: 480 }).name]);
-  s.clicks.push([T([{ text: '每個月 × 6 種材料', options: { breakLine: true } }, { text: '全部整理進 ' }, { text: '1 張總表', options: { highlight: 'FFD84A' } }], 1200, 700, 640, 130, { size: 38, bold: true, lsm: 1.2 })]);
+  for (let i = 0; i < 6; i++) rows.push(R(80 + pw * 0.025, PY + phh * (0.228 + 0.105 * i), pw * 0.95, phh * 0.104, { fill: KEY, tr: 80, line: KEY, lw: 3, round: 0.04 }));
+  s.clicks.push([...rows, pill('規格 6 種', 1060, 170, { fill: ZONE, size: 34, h: 70, w: 220 }).name]);
+  // 右側：總表裡實際的 18 筆（data/history/material_price_history.csv，115-10 鋼筋）
+  const data = [['SD280', 'D10mm', 18750, 18600, 18133], ['SD280', 'D16mm', 18400, 18300, 17733], ['SD280W', 'D10mm', 18950, 18800, 18367],
+    ['SD280W', 'D16mm', 18600, 18500, 17967], ['SD420W', 'D32mm', 19500, 19300, 18800], ['SD420W', 'D36mm', 19900, 19700, 19200]];
+  const TX = 1060, TW = 780, TY = 270, HH = 44, RH = 34, cols = [[110, '月份'], [100, '材料'], [270, '規格'], [100, '地區'], [200, '價格（元/噸）']];
+  const t = [R(TX, TY, TW, HH + RH * 18, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }), R(TX, TY, TW, HH, { fill: INK, round: 0 })];
+  for (let i = 0; i < 18; i++) if (Math.floor(i / 3) % 2 === 0) t.push(R(TX, TY + HH + RH * i, TW, RH, { fill: PHF, round: 0 }));
+  const lines = [[], [], [], [], []];
+  data.forEach(([g, d, ...p]) => ['北區', '中區', '南區'].forEach((r, j) => {
+    lines[0].push('115-10'); lines[1].push('鋼筋'); lines[2].push(`${g}　${d}`); lines[3].push(r); lines[4].push(p[j].toLocaleString('en-US'));
+  }));
+  let cx = TX;
+  cols.forEach(([w, h], ci) => {
+    const al = ci === 4 ? 'right' : 'left', pad = 16;
+    t.push(T(h, cx + pad, TY, w - 2 * pad, HH, { size: 22, bold: true, color: 'FFFFFF', valign: 'middle', align: al }));
+    t.push(T(lines[ci].map((v, i) => ({ text: v, options: { breakLine: i < 17 } })), cx + pad, TY + HH, w - 2 * pad, RH * 18,
+      { size: 22, color: INK, align: al, font: ci === 4 ? 'Consolas' : undefined, lsPt: PT(RH) }));
+    cx += w;
+  });
+  s.clicks.push([...t, pill('× 3 區 ＝ 18 筆', 1300, 170, { fill: KEY, line: INK, lw: 2.5, size: 34, h: 70, w: 320 }).name,
+    T('整理後：總表中這個月的鋼筋', TX, TY + HH + RH * 18 + 10, TW, 36, { size: 22, color: MUTE, align: 'right' })]);
+  s.clicks.push([T([{ text: '每個月 × 6 種材料，全部整理進 ' }, { text: '1 張總表', options: { highlight: 'FFD84A' } }], 80, PY + phh + 40, 960, 60, { size: 38, bold: true })]);
 }
 notes(s);
 
 // ========== 7. 步驟 3 整理（程式碼與執行畫面） ==========
 s = newSlide('s7', 'TITLE_NUM'); header(3, '整理：程式碼與執行畫面');
 {
-  const k = card('code', 80, 160, 900, '程式碼：印出整理結果', 'consolidate_pdf.py', [
+  const k = card('code', 80, 160, 1000, '程式碼：印出整理結果', 'consolidate_pdf.py', [
     { file: 'c1.png', w: 1120, h: 442, lh: 20, bands: [{ row: 2, span: 1, label: '1' }, { row: 7, span: 1, label: '2' }] }]);
-  const ay = 160 + k.h + 12; arrowPill(330, ay);
-  const r = card('run', 80, ay + 56, 900, '執行結果', '實際執行後的視窗', [
+  const ay = 160 + k.h + 12; arrowPill(380, ay);
+  const r = card('run', 80, ay + 56, 1000, '執行結果', '實際執行後的視窗', [
     { file: 'r1b.png', w: 1020, h: 160, lh: 16, bands: [{ row: 0, span: 1, label: '1' }, { row: 4, span: 6, label: '2' }] }], [8, 54, 8, 14]);
-  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...stat(1060, 190, 780, 190, '整理出價格', '15,316', '筆', null, true), ...stat(1060, 410, 780, 230, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
-  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...stat(1060, 670, 780, 190, '材料種類', '6', '種，各自列出筆數')]);
+  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...stat(1140, 180, 700, 220, '整理出價格', '15,316', '筆', null, true), ...stat(1140, 430, 700, 260, '涵蓋期間', '147', '個月', '民國 103 年 1 月～115 年 10 月')]);
+  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...stat(1140, 720, 700, 220, '材料種類', '6', '種，各自列出筆數')]);
 }
 notes(s);
 
 // ========== 8. 步驟 4 上傳與檢查 ==========
 s = newSlide('s8', 'TITLE_NUM'); header(4, '上傳雲端・自動檢查');
 {
-  const gh = Math.round(780 * 402 / 820);   // GitHub：執行紀錄的提交清單（已遮個資）
-  R(1060, 170, 780, gh, { line: '3D444D', lw: 1, round: 0 }); I('gh_commits.png', 1060, 170, 780, gh);
-  const k = card('code', 80, 160, 900, '程式碼：兩項自動檢查', 'check_run_history.py', [
+  const gh = Math.round(700 * 402 / 820);   // GitHub：執行紀錄的提交清單（已遮個資）
+  R(1140, 170, 700, gh, { line: '3D444D', lw: 1, round: 0 }); I('gh_commits.png', 1140, 170, 700, gh);
+  const k = card('code', 80, 160, 1000, '程式碼：兩項自動檢查', 'check_run_history.py', [
     { file: 'c2.png', w: 888, h: 482, lh: 20, bands: [{ row: 3, span: 1, label: '1' }, { row: 19, span: 1, label: '2' }] }]);
-  const ay = 160 + k.h + 12; const a = arrowPill(330, ay);
-  const r = card('run', 80, ay + 56, 900, '執行結果', '實際執行後的視窗', [
+  const ay = 160 + k.h + 12; const a = arrowPill(380, ay);
+  const r = card('run', 80, ay + 56, 1000, '執行結果', '實際執行後的視窗', [
     { file: 'r2.png', w: 888, h: 80, lh: 16, bands: [{ row: 1, span: 2, label: '1' }, { row: 3, span: 2, label: '2' }] }], [6, 54, 6, 14]);
   const all = [...k.names, a, ...r.names]; const bandSet = new Set([...Object.values(k.bands).flat(), ...Object.values(r.bands).flat()]);
   s.clicks.push(all.filter(n => !bandSet.has(n)));
-  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...point(1060, 580, 780, '1', '每次上傳後：更新成功了嗎？', '成功顯示「本次自動更新正常」')]);
-  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...point(1060, 700, 780, '2', '每週二晚上：多久沒更新？', '超過 8 天就寄信提醒')]);
-  const mw = 900, mh = Math.round(mw * 662 / 1550);   // 通知信（已遮個資）：最後一句時蓋在左側畫面上
+  s.clicks.push([...k.bands['1'], ...r.bands['1'], ...point(1140, 545, 700, '1', '每次上傳後：更新成功了嗎？', '成功顯示「本次自動更新正常」')]);
+  s.clicks.push([...k.bands['2'], ...r.bands['2'], ...point(1140, 650, 700, '2', '每週二晚上：多久沒更新？', '超過 8 天就寄信提醒')]);
+  const mw = 660, mh = Math.round(mw * 662 / 1550), my = 765;   // 通知信（已遮個資）：最後一句出現在右下
   const mn = nm('mailbg');
-  cur.addShape(pres.ShapeType.rect, { x: P(110), y: P(400), w: P(mw), h: P(mh), fill: { color: 'FFFFFF' }, line: { color: '8A949E', width: 1 },
+  cur.addShape(pres.ShapeType.rect, { x: P(1160), y: P(my), w: P(mw), h: P(mh), fill: { color: 'FFFFFF' }, line: { color: '8A949E', width: 1 },
     shadow: { type: 'outer', color: '101418', opacity: 0.35, blur: 18, offset: 6, angle: 90 }, objectName: mn });
-  s.clicks.push([mn, I('mail.png', 110, 400, mw, mh)]);
+  s.clicks.push([mn, I('mail.png', 1160, my, mw, mh)]);
 }
 notes(s);
 
@@ -357,18 +375,28 @@ stat(1390, 240, 450, 200, '每天自動讀取', '12:00', '', null, true);
 s.clicks.push([hl, T([{ text: '打開報表，看到的', options: { breakLine: true } }, { text: '就是 ' }, { text: '最新價格', options: { highlight: 'FFD84A' } }], 1390, 520, 450, 140, { size: 40, bold: true, lsm: 1.2 })]);
 notes(s);
 
-// ========== 10. 成果 ==========
-s = newSlide('s10', 'TITLE_ONLY'); header(null, '成果');
-stat(80, 200, 560, 230, '', '925', '', '份價格表');
-stat(680, 200, 560, 230, '', '15,316', '', '筆價格', true);
-stat(1280, 200, 560, 230, '', '147', '', '個月（民國 103.01～115.10）');
+// ========== 10. 成果與效益 ==========
+s = newSlide('s10', 'TITLE_ONLY'); header(null, '成果與效益');
+// 數字依「11510 運用科技簡化工作及提升行政效率提報表」（執行成效、附件 5）
+stat(80, 180, 560, 230, '節省行政工時', '72', '人時／年', '每月 6 人時', true);
+stat(680, 180, 560, 230, '新增經費', '0', '元', '免費開源工具');
+stat(1280, 180, 560, 230, '查詢、製圖效率提升', '90%', '以上', '比較圖由 30～60 分鐘變即時');
 {
-  const c = []; let x = 80;
-  for (const t of ['每週一自動更新', '出問題自動寄信', '報表每天自動刷新']) {
-    c.push(C(x, 500, 48, { text: '✓', fill: KEY, color: INK, size: 28, line: INK, lw: 2 }), T(t, x + 64, 502, 480, 48, { size: 32, bold: true })); x += 560;
-  }
+  const rows = [['每月資料更新', '每月 2 人時', '下載、登打、重繪圖表', '全自動', '每週自動檢查更新'],
+    ['各科室查價整理', '每月 4 人時', '依需求篩選、計算、繪圖', '選單即時查詢', '圖表可直接匯出'],
+    ['特定材料比較圖', '30～60 分鐘／次', '人工重新篩選、拉圖', '即時呈現', '']];
+  const c = [T('以前（人工）', 520, 450, 560, 40, { size: 26, bold: true, color: MUTE }), T('現在（自動化）', 1220, 450, 620, 40, { size: 26, bold: true, color: MUTE })];
+  rows.forEach(([k, a1, a2, b1, b2], i) => {
+    const y = 500 + i * 112;
+    c.push(R(80, y, 1760, 100, { fill: i % 2 ? 'FFFFFF' : PHF, line: ZONE, lw: 1, round: 0.08 }));
+    c.push(T(k, 110, y, 400, 100, { size: 32, bold: true, valign: 'middle' }));
+    c.push(T([{ text: a1, options: { bold: true, fontSize: PT(32), breakLine: true } }, { text: a2, options: { fontSize: PT(24), color: MUTE } }], 520, y + 8, 560, 84, { size: 32, valign: 'middle' }));
+    c.push(T('→', 1100, y, 80, 100, { size: 44, bold: true, align: 'center', valign: 'middle' }));
+    c.push(T(b2 ? [{ text: b1, options: { bold: true, fontSize: PT(32), breakLine: true, highlight: 'FFD84A' } }, { text: b2, options: { fontSize: PT(24), color: MUTE } }]
+      : [{ text: b1, options: { bold: true, fontSize: PT(32), highlight: 'FFD84A' } }], 1220, y + 8, 600, 84, { size: 32, valign: 'middle' }));
+  });
   s.clicks.push(c);
-  s.clicks.push([pill('從下載到報表，全程自動', 80, 640, { fill: KEY, line: INK, lw: 3, size: 76, h: 150, w: 1760 }).name]);
+  s.clicks.push([pill('從下載到報表，全程自動', 80, 860, { fill: KEY, line: INK, lw: 3, size: 64, h: 130, w: 1760 }).name]);
 }
 notes(s);
 
