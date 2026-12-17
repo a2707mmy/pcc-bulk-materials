@@ -209,17 +209,17 @@ notes(s);
 
 // ========== 3. 資料來源 ==========
 s = newSlide('s3', 'TITLE_ONLY'); header(null, '資料來源：工程會');
-ph(80, 200, 640, 400, '待補畫面', '工程會「大宗資材價格」下載頁');
 {
-  const c = []; let x = 80, y = 640;
-  for (const t of ['鋼筋', '鋼板', 'H 型鋼', '預拌混凝土', '瀝青混凝土', '砂石']) {
-    const w = t.replace(/ /g, '').length * 30 + 52; if (x + w > 740) { x = 80; y += 74; }
-    c.push(pill(t, x, y, { w }).name); x += w + 16;
-  }
-  s.clicks.push(c);
-  const pw = 1020, phh = Math.round(pw * 1010 / 1394);
-  s.clicks.push([R(820, 190, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }), I('pdf.png', 820, 190, pw, phh), pill('真實 PDF・民國 115 年 10 月', 1460, 150, { fill: INK, color: 'FFFFFF', size: 24, h: 44, w: 380 }).name]);
-  s.clicks.push([R(820 + pw * 0.506, 190 + phh * 0.12, pw * 0.474, phh * 0.74, { fill: KEY, tr: 80, line: KEY, lw: 3.5, round: 0.02 })]);
+  // 左上：網站選單（技術雲 → 價格資料庫 → 大宗資材市場價格）；左下：查詢頁的報表項目
+  const k1 = 720 / 886, mh = Math.round(460 * k1);
+  R(80, 170, 720, mh, { line: 'C9CFD5', lw: 1, round: 0 }); I('web_menu.png', 80, 170, 720, mh);
+  R(80 + 606 * k1, 170 + 122 * k1, 188 * k1, 44 * k1, { line: KEY, lw: 4, fill: KEY, tr: 75, round: 0.15 });
+  const k2 = 720 / 1125, py = 170 + mh + 30, pgh = Math.round(490 * k2);
+  s.clicks.push([R(80, py, 720, pgh, { line: 'C9CFD5', lw: 1, round: 0 }), I('web_page.png', 80, py, 720, pgh),
+    R(80 + 260 * k2, py + 248 * k2, 156 * k2, 218 * k2, { line: KEY, lw: 4, fill: KEY, tr: 75, round: 0.05 })]);
+  const pw = 980, phh = Math.round(pw * 1010 / 1394);
+  s.clicks.push([R(860, 190, pw, phh, { fill: 'FFFFFF', line: 'C9CFD5', lw: 1, round: 0 }), I('pdf.png', 860, 190, pw, phh), pill('真實 PDF・民國 115 年 10 月', 1460, 136, { fill: INK, color: 'FFFFFF', size: 24, h: 44, w: 380 }).name]);
+  s.clicks.push([R(860 + pw * 0.506, 190 + phh * 0.12, pw * 0.474, phh * 0.74, { fill: KEY, tr: 80, line: KEY, lw: 3.5, round: 0.02 })]);
 }
 notes(s);
 
